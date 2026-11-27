@@ -1,0 +1,82 @@
+import { ArrowRight, Briefcase, CircleCheck, Expand } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Chips, Flow } from "@/components/sections/cards";
+import { PageIcon } from "@/components/sections/icons";
+import { CtaBanner, CtaButtons, Heading, PageHero, Section } from "@/components/sections/primitives";
+import { getService } from "@/data/services";
+import { getEntries, getEntry } from "@/lib/content";
+import { pageMeta } from "@/lib/metadata";
+
+export const dynamicParams = false;
+export const generateStaticParams = () => getEntries("work").map((e) => ({ slug: e.slug }));
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const e = getEntry("work", (await params).slug);
+  return e ? pageMeta(e.title, e.summary, `/work/${e.slug}`) : {};
+}
+
+export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const all = getEntries("work");
+  const index = all.findIndex((e) => e.slug === slug);
+  if (index < 0) notFound();
+  const entry = all[index];
+  const next = all.length > 1 ? all[(index + 1) % all.length] : undefined;
+  const { default: Body } = await import(`@/content/work/${slug}.mdx`);
+
+  return (
+    <>
+      <PageHero icon={Briefcase} eyebrow={`${entry.category} · ${entry.industry}`} title={entry.title} text={entry.summary}>
+        <p className="mb-6 text-sm text-muted-foreground">Client: {entry.client}</p>
+        <CtaButtons primary={{ label: "Request a Quote", href: "/request-a-quote" }} />
+      </PageHero>
+
+      {entry.flow && (
+        <Section className="bg-surface">
+          <Heading eyebrow="At a glance" title="How it flows" />
+          <Flow steps={entry.flow} />
+        </Section>
+      )}
+
+      {entry.cover && (
+        <Section>
+          <Heading eyebrow="The workflow" title="Built in n8n" text="A screenshot of the real workflow." />
+          <a href={entry.cover} target="_blank" rel="noopener noreferrer" className="group relative block overflow-hidden rounded-2xl border bg-white p-2 shadow-[0_30px_100px_var(--glow-teal)]">
+            <Image src={entry.cover} alt={`n8n workflow for ${entry.title}`} width={1214} height={547} sizes="(min-width: 1216px) 1200px, 100vw" className="h-auto w-full" />
+            <span className="absolute bottom-3 right-3 flex items-center gap-2 rounded-lg bg-background px-3 py-1.5 text-xs text-foreground"><Expand aria-hidden className="size-3.5 text-accent" /> Open full size</span>
+          </a>
+        </Section>
+      )}
+
+      <Section className="bg-surface">
+        <div className="grid gap-12 lg:grid-cols-[1fr_20rem]">
+          <article className="prose-brand min-w-0 max-w-2xl"><Body /></article>
+          <aside className="h-fit space-y-8 lg:sticky lg:top-28">
+            <div>
+              <h2 className="mb-3 font-semibold">Results</h2>
+              <ul className="space-y-2">
+                {entry.results?.map((r) => <li key={r} className="flex gap-3 rounded-lg border bg-card px-4 py-3 text-sm"><CircleCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" /> {r}</li>)}
+              </ul>
+            </div>
+            <div>
+              <h2 className="mb-3 font-semibold">Tech stack</h2>
+              <Chips items={entry.stack ?? []} />
+            </div>
+            <div>
+              <h2 className="mb-3 font-semibold">Services used</h2>
+              <ul className="space-y-2 text-sm">
+                {entry.services?.map((s) => (
+                  <li key={s}><Link href={`/services/${s}`} className="flex items-center gap-2 hover:text-accent"><PageIcon href={`/services/${s}`} className="size-4 text-highlight" /> {getService(s)?.title}</Link></li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        </div>
+        {next && <Link href={`/work/${next.slug}`} className="mt-14 inline-flex items-center gap-2 text-accent">Next: {next.title} <ArrowRight aria-hidden className="size-4" /></Link>}
+      </Section>
+      <CtaBanner title="Have a task like this?" text="Tell us the steps you repeat today and we will say which of them can run on their own." />
+    </>
+  );
+}

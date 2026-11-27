@@ -1,0 +1,36 @@
+# Things to fill in or confirm
+
+## Assets and content
+- [x] Logo added (public/logo.svg). Still open: favicon from the logo mark
+- [ ] Social links (src/data/site.ts) - hidden until filled
+- [ ] Team members (src/data/company.ts) - section hidden while empty
+- [x] Case study A: AI YouTube video automation
+- [ ] Case study B (not received yet) and later projects
+- [ ] Confirm the screenshot and wording may be public for this confidential client
+- [ ] Real testimonials (src/data/home.ts) - section hidden while empty
+- [ ] Extra stats, if any (src/data/home.ts)
+- [ ] Client logos, only with permission
+
+## Written by Claude - please confirm they are true for your company
+- [ ] FAQ answers on code ownership, support plans, privacy and data handling
+- [ ] Service descriptions, features and technology lists (src/data/services.ts)
+- [ ] Typical durations for each AI cycle stage (src/data/ecosystem.ts)
+- [ ] Budget ranges in the quote form (src/lib/schemas.ts)
+- [ ] Company story, mission, vision and values
+- [ ] "Free AI consultation" offer
+- [ ] Privacy policy and terms: legal review (pages say "Draft wording, pending legal review")
+- [ ] Hiring steps and "what happens after you write" (src/data/company.ts)
+- [ ] Blog posts
+- [ ] Industry pages describe possible use cases, not delivered projects - keep or remove?
+
+## Chat and WhatsApp
+- [ ] Confirm (+92) 343 4417145 is on WhatsApp (src/lib/whatsapp.ts)
+- [ ] Check the preset answers of Centum AI (src/data/assistant.ts)
+
+## Setup
+- [ ] Copy .env.example to .env.local and add Resend keys (forms show an error until then)
+
+## Not built yet
+- [ ] Centum AI with a real language model (today it is a guided assistant with preset answers; needs an AI API key)
+- [ ] Generated Open Graph images, Lighthouse pass, full accessibility review
+- [ ] README

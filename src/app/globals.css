@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-glow: var(--glow);
+  --color-whatsapp: var(--whatsapp);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-sora);
+  --font-mono: var(--font-jetbrains);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+/* Dark is the default brand look. Teal #1E5359 and orange #F29C50 come from the logo. */
+:root {
+  color-scheme: dark;
+  --background: #071a1d;
+  --surface: #0b2326;
+  --foreground: #eef5f5;
+  --card: #0d272b;
+  --card-foreground: #eef5f5;
+  --popover: #0d272b;
+  --popover-foreground: #eef5f5;
+  --primary: #1e5359;
+  --primary-foreground: #ffffff;
+  --secondary: #12353a;
+  --secondary-foreground: #eef5f5;
+  --accent: #f29c50;
+  --accent-foreground: #0b2326;
+  --highlight: #79c7cd;
+  --muted: #10292d;
+  --muted-foreground: #a3bcbe;
+  --destructive: #ff8f8f;
+  --border: rgb(255 255 255 / 10%);
+  --input: rgb(255 255 255 / 18%);
+  --ring: #f29c50;
+  --glow: rgb(242 156 80 / 13%);
+  --glow-teal: rgb(40 160 175 / 28%);
+  --radius: 0.75rem;
+  --whatsapp: #128c4b;
+}
+
+@layer base {
+  * { @apply border-border outline-ring/60; }
+  html { @apply font-sans; scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground; }
+  h1, h2, h3, h4 { @apply font-heading tracking-tight; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+
+@utility container-x { margin-inline: auto; width: 100%; max-width: 76rem; padding-inline: 1.25rem; }
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--highlight), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility bg-brand-gradient { background-image: linear-gradient(100deg, var(--primary), var(--accent)); }
+@utility bg-glow {
+  background-image:
+    radial-gradient(45% 55% at 85% 0%, rgb(30 112 124 / 32%), transparent 70%),
+    radial-gradient(60% 65% at 8% 0%, var(--glow-teal), transparent 70%);
+}
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+@keyframes float { 50% { transform: translateY(-8px); } }
+@keyframes twinkle { 50% { opacity: 0.15; } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes orbit { to { transform: rotate(360deg); } }
+
+.animate-marquee { animation: marquee 38s linear infinite; }
+.marquee:hover .animate-marquee, .marquee:focus-within .animate-marquee { animation-play-state: paused; }
+.animate-flow { stroke-dasharray: 6 6; animation: flow 1s linear infinite; }
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-twinkle { animation: twinkle 4s ease-in-out infinite; }
+.animate-rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.animate-orbit { animation: orbit 60s linear infinite; }
+
+.card-hover { transition: transform .3s, border-color .3s, background-color .3s; }
+.card-hover:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+
+.prose-brand { line-height: 1.75; color: var(--muted-foreground); }
+.prose-brand h2 { margin: 2.5rem 0 .75rem; font-size: 1.5rem; font-weight: 600; color: var(--foreground); scroll-margin-top: 6rem; }
+.prose-brand h3 { margin: 1.75rem 0 .5rem; font-size: 1.15rem; font-weight: 600; color: var(--foreground); scroll-margin-top: 6rem; }
+.prose-brand p, .prose-brand ul, .prose-brand ol { margin: 0 0 1rem; }
+.prose-brand ul { list-style: disc; padding-left: 1.25rem; }
+.prose-brand ol { list-style: decimal; padding-left: 1.25rem; }
+.prose-brand strong { color: var(--foreground); }
+.prose-brand a { color: var(--accent); text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
+.light [data-eyebrow] span { background-color: var(--primary); }
+
+/* Custom cursor: shown only after a mouse moves (see components/site/cursor.tsx). */
+.cursor-ring, .cursor-dot { position: fixed; left: 0; top: 0; z-index: 200; border-radius: 9999px; pointer-events: none; opacity: 0; }
+.cursor-ring { width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1.5px solid color-mix(in srgb, var(--accent) 75%, transparent); transition: scale .25s, background-color .25s, opacity .2s; }
+.cursor-ring[data-active] { scale: 1.6; background-color: color-mix(in srgb, var(--accent) 14%, transparent); }
+.cursor-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; background: var(--accent); }
+.has-cursor .cursor-ring, .has-cursor .cursor-dot { opacity: 1; }
+.has-cursor, .has-cursor * { cursor: none !important; }
+.has-cursor :is(input:not([type=checkbox]), textarea) { cursor: text !important; }
+
+/* Light that follows the mouse across a card. */
+.card-hover, .spotlight { position: relative; }
+.card-hover::after, .spotlight::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
+}
+.card-hover:hover::after, .spotlight:hover::after { opacity: 1; }
+
+/* Background artwork behind sections, inner page heroes and the footer (not the home hero). */
+.section-art { position: relative; isolation: isolate; overflow: clip; }
+.section-art::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; top: -2rem; left: -6rem;
+  width: min(60rem, 130%); aspect-ratio: 7 / 5; opacity: .5;
+  background: url("/art/ribbons.webp") center / contain no-repeat;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.section-art:nth-of-type(3n)::before { background-image: url("/art/orbs.webp"); left: auto; right: -10rem; opacity: .6; }
+.section-art:nth-of-type(3n + 1)::before { background-image: url("/art/terrain.webp"); top: auto; bottom: -5rem; left: auto; right: -8rem; }
+@keyframes drift { to { transform: translate3d(3rem, 1.5rem, 0) scale(1.06); } }
+
+::placeholder { color: var(--muted-foreground); opacity: .8; }
+
+/* Highlight line that appears along the top of a card. */
+.card-line::before {
+  content: ""; position: absolute; inset: 0 1.5rem auto; height: 2px; opacity: .35; transition: opacity .3s, inset .3s;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+.card-line:hover::before { opacity: 1; inset: 0 0 auto; }
+
+.prose-brand table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; margin: 0 0 1rem; font-size: .9rem; }
+.prose-brand th, .prose-brand td { border: 1px solid var(--border); padding: .7rem .9rem; text-align: left; vertical-align: top; }
+.prose-brand th { background: var(--card); color: var(--foreground); }

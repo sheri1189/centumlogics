@@ -1,0 +1,29 @@
+---
+title: "An internal assistant that cites its sources"
+industry: "education"
+services: ["rag-knowledge-assistants"]
+stack: ["LangChain", "PostgreSQL", "FastAPI"]
+summary: "Staff ask questions in plain language and get answers linked to the handbook page they came from."
+measures: ["Questions answered without escalation", "Answers rated correct by reviewers", "Questions with no source document"]
+date: "2026-11-19"
+---
+
+## The situation
+
+Policies, fee rules and procedures live in many files, some outdated. New staff interrupt experienced colleagues to find out which version applies.
+
+## What we would build
+
+- An approved set of documents with a named owner for each
+- Indexing that picks up changed files
+- Permissions so each role sees only its own material
+- Answers that quote and link the source passage
+- A report of questions the documents could not answer
+
+## Where people stay in control
+
+When no document supports an answer, the assistant says so instead of guessing. Document owners decide what gets added or retired.
+
+## How we would roll it out
+
+Start with one department's handbook and a list of real questions to score against. Widen the library after accuracy is acceptable.
