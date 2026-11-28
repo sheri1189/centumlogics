@@ -91,7 +91,11 @@ const ctaIcons = [
   { icon: Workflow, place: "right-[13%] bottom-10" },
 ];
 
-export function CtaBanner({ title = "Let's put AI to work in your business.", text = "Tell us the task that eats your team's time. We will tell you honestly what can be automated." }: { title?: string; text?: string }) {
+export function CtaBanner({
+  title = "Let's put AI to work in your business.",
+  text = "Tell us the task that eats your team's time. We will tell you honestly what can be automated.",
+  primary = { label: "Request a Quote", href: "/request-a-quote" },
+}: { title?: string; text?: string; primary?: { label: string; href: string } }) {
   return (
     <Section>
       <Reveal>
@@ -108,7 +112,7 @@ export function CtaBanner({ title = "Let's put AI to work in your business.", te
           </p>
           <h2 className="mx-auto max-w-2xl text-3xl font-semibold text-balance md:text-5xl">{title}</h2>
           <p className="mx-auto mb-8 mt-5 max-w-xl text-muted-foreground">{text}</p>
-          <CtaButtons center primary={{ label: "Request a Quote", href: "/request-a-quote" }} secondary={{ label: "Contact Us", href: "/contact" }} />
+          <CtaButtons center primary={primary} secondary={primary.href === "/contact" ? { label: "Request a Quote", href: "/request-a-quote" } : { label: "Contact Us", href: "/contact" }} />
           <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
             {["Free first consultation", "Scope agreed in writing", "Human approval built in"].map((point) => (
               <li key={point} className="flex items-center gap-2"><Check aria-hidden className="size-4 text-accent" /> {point}</li>

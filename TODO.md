@@ -5,7 +5,12 @@
 - [ ] Social links (src/data/site.ts) - hidden until filled
 - [ ] Team members (src/data/company.ts) - section hidden while empty
 - [x] Case study A: AI YouTube video automation
-- [ ] Case study B (not received yet) and later projects
+- [x] Case studies: lead loss watchdog, promise tracker, invoice chaser
+- [ ] public/work/watchdog-logs.png shows the website list, not the log sheet. Replace with a log sheet screenshot and update the caption
+- [ ] public/work/promise-tracker-digest.png shows the test email, not the daily digest. Replace and update the caption
+- [ ] Watchdog alert screenshot contains Roman Urdu text ("page par nahi mila") - retake with English text
+- [ ] Promise tracker sheet shows each promise twice (test run processed twice) - retake or fix the workflow
+- [ ] Brief mentioned five AI Automation case studies; only four have been received
 - [ ] Confirm the screenshot and wording may be public for this confidential client
 - [ ] Real testimonials (src/data/home.ts) - section hidden while empty
 - [ ] Extra stats, if any (src/data/home.ts)

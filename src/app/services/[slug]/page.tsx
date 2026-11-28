@@ -43,13 +43,17 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <FeatureGrid items={s.useCases} />
         <h2 className="mb-5 mt-16 text-xl font-semibold">Technology we use</h2>
         <Chips items={s.tech} />
-        {getEntries("work").filter((w) => w.services?.includes(s.slug)).map((w) => (
-          <Link key={w.slug} href={`/work/${w.slug}`} className="card-hover mt-10 block rounded-2xl border border-accent/40 bg-card p-6">
-            <span className="font-mono text-xs uppercase tracking-widest text-accent">A project we built</span>
-            <span className="mt-2 block font-heading text-xl font-semibold">{w.title}</span>
-            <span className="mt-2 block text-sm text-muted-foreground">{w.summary}</span>
-          </Link>
-        ))}
+        <ul className="mt-10 grid gap-4 empty:hidden md:grid-cols-2">
+          {getEntries("work").filter((w) => w.services?.includes(s.slug)).map((w) => (
+            <li key={w.slug}>
+              <Link href={`/work/${w.slug}`} className="card-hover block h-full rounded-2xl border border-accent/40 bg-card p-6">
+                <span className="font-mono text-xs uppercase tracking-widest text-accent">A project we built</span>
+                <span className="mt-2 block font-heading text-xl font-semibold">{w.title}</span>
+                <span className="mt-2 block text-sm text-muted-foreground">{w.summary}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Section>
       <Section className="bg-surface">
         <Heading center eyebrow="FAQ" title={`${s.title} questions`} />

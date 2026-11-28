@@ -43,3 +43,6 @@ next-env.d.ts
 
 # local assistant settings
 .claude/
+
+# raw screenshots with personal data: never commit
+private-screenshots/

@@ -3,7 +3,7 @@ import { FilterList } from "@/components/sections/filter-list";
 import { CtaBanner, PageHero, Section } from "@/components/sections/primitives";
 import { workCategories } from "@/data/work";
 import { getService } from "@/data/services";
-import { getEntries } from "@/lib/content";
+import { getEntries, pngSize } from "@/lib/content";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta("Our Work", "Projects Centumlogics has built and tested, including AI automation.", "/work");
@@ -14,7 +14,7 @@ export default function Work() {
     title: w.title,
     summary: w.summary,
     category: w.category,
-    image: w.cover,
+    image: w.cover && pngSize(w.cover) ? w.cover : undefined,
     meta: w.industry ?? "",
     tags: [w.industry, ...(w.services ?? []).map((s) => getService(s)?.title)].filter((t): t is string => !!t),
   }));

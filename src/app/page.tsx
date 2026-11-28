@@ -15,13 +15,13 @@ import { beforeAfter, faqs, processSteps, stats, techStack, testimonials, whyUs 
 import { industries } from "@/data/industries";
 import { categoryLabels, servicesIn, type Category } from "@/data/services";
 import { company } from "@/data/site";
-import { getEntries } from "@/lib/content";
+import { getEntries, pngSize } from "@/lib/content";
 
 const categories: Category[] = ["ai", "software"];
 
 export default function Home() {
   const [featured, ...rest] = servicesIn("ai");
-  const work = getEntries("work").slice(0, 3);
+  const work = getEntries("work").filter((w) => w.category === "AI Automation").slice(0, 3);
 
   return (
     <>
@@ -134,20 +134,22 @@ export default function Home() {
       </Section>
 
       <Section className="bg-surface">
-        <Heading eyebrow="Featured work" title="Something we have built" text="A real project, built and tested by our team." />
-        <div className={`grid gap-4 ${work.length > 1 ? "lg:grid-cols-2" : ""}`}>
+        <Heading eyebrow="Featured work" title="Automations we have built" text="Real workflows, built and tested by our team in n8n." />
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {work.map((w) => (
-            <Link key={w.slug} href={`/work/${w.slug}`} className={`card-hover flex flex-col overflow-hidden rounded-2xl border bg-card ${work.length === 1 ? "lg:flex-row lg:items-center" : ""}`}>
-              {w.cover && (
-                <div className={`shrink-0 bg-white p-2 ${work.length === 1 ? "lg:w-3/5" : ""}`}>
-                  <Image src={w.cover} alt="" width={1214} height={547} sizes="(min-width: 1024px) 60vw, 100vw" className="h-auto w-full" />
-                </div>
-              )}
-              <div className="p-7">
-                <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">{w.category}</span>
-                <h3 className="mt-5 text-2xl font-semibold">{w.title}</h3>
-                <p className="mt-3 text-muted-foreground">{w.summary}</p>
-                <span className="mt-5 flex items-center gap-2 text-accent">View case study <ArrowRight aria-hidden className="size-4" /></span>
+            <Link key={w.slug} href={`/work/${w.slug}`} className="card-hover flex flex-col overflow-hidden rounded-2xl border bg-card">
+              <div className="relative h-44 shrink-0 bg-white">
+                {w.cover && pngSize(w.cover) ? (
+                  <Image src={w.cover} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-contain p-2" />
+                ) : (
+                  <span className="grid h-full place-items-center bg-muted text-sm text-muted-foreground">Screenshot coming soon</span>
+                )}
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <span className="w-fit rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">{w.category}</span>
+                <h3 className="mt-4 text-xl font-semibold">{w.title}</h3>
+                <p className="mt-3 flex-1 text-sm text-muted-foreground">{w.summary}</p>
+                <span className="mt-5 flex items-center gap-2 text-sm text-accent">View case study <ArrowRight aria-hidden className="size-4" /></span>
               </div>
             </Link>
           ))}

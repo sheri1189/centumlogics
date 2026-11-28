@@ -48,7 +48,7 @@ export function FilterList({ items, search, categories }: { items: ListItem[]; s
             <Link href={i.href} className={`card-hover flex h-full flex-col overflow-hidden rounded-2xl border bg-card ${search && n === 0 ? "lg:flex-row" : ""}`}>
               {i.image ? (
                 <div className="relative h-44 shrink-0 border-b bg-white">
-                  <Image src={i.image} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover object-left-top" />
+                  <Image src={i.image} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-contain p-2" />
                 </div>
               ) : (
               <span aria-hidden className={`relative block shrink-0 overflow-hidden border-b bg-surface bg-glow ${search && n === 0 ? "h-48 lg:h-auto lg:w-1/2 lg:border-b-0 lg:border-r" : "h-32"}`}>

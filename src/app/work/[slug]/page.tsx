@@ -1,8 +1,8 @@
-import { ArrowRight, Briefcase, CircleCheck, Expand } from "lucide-react";
-import Image from "next/image";
+import { ArrowRight, Briefcase, CircleCheck } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Chips, Flow } from "@/components/sections/cards";
+import { Shot, Stages, StepDiagram } from "@/components/sections/case-study";
 import { PageIcon } from "@/components/sections/icons";
 import { CtaBanner, CtaButtons, Heading, PageHero, Section } from "@/components/sections/primitives";
 import { getService } from "@/data/services";
@@ -42,11 +42,31 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
 
       {entry.cover && (
         <Section>
-          <Heading eyebrow="The workflow" title="Built in n8n" text="A screenshot of the real workflow." />
-          <a href={entry.cover} target="_blank" rel="noopener noreferrer" className="group relative block overflow-hidden rounded-2xl border bg-white p-2 shadow-[0_30px_100px_var(--glow-teal)]">
-            <Image src={entry.cover} alt={`n8n workflow for ${entry.title}`} width={1214} height={547} sizes="(min-width: 1216px) 1200px, 100vw" className="h-auto w-full" />
-            <span className="absolute bottom-3 right-3 flex items-center gap-2 rounded-lg bg-background px-3 py-1.5 text-xs text-foreground"><Expand aria-hidden className="size-3.5 text-accent" /> Open full size</span>
-          </a>
+          <Heading eyebrow="The workflow" title="Built in n8n" text="Screenshot of the workflow. Select it to see it full size." />
+          <Shot src={entry.cover} alt={`n8n workflow for ${entry.title}`} />
+        </Section>
+      )}
+
+      {entry.steps && (
+        <Section>
+          <Heading eyebrow="Step by step" title="Workflow at a glance" />
+          <StepDiagram groups={entry.steps} />
+        </Section>
+      )}
+
+      {entry.stages && (
+        <Section className="bg-surface">
+          <Heading eyebrow="Escalation" title="Three stages, one tone at a time" />
+          <Stages stages={entry.stages} />
+        </Section>
+      )}
+
+      {entry.gallery && (
+        <Section>
+          <Heading eyebrow="In action" title="From our test runs" />
+          <div className="grid items-start gap-6 lg:grid-cols-2">
+            {entry.gallery.map((src, i) => <Shot key={src} src={src} alt={entry.captions?.[i] ?? entry.title} caption={entry.captions?.[i]} />)}
+          </div>
         </Section>
       )}
 
@@ -59,6 +79,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
               <ul className="space-y-2">
                 {entry.results?.map((r) => <li key={r} className="flex gap-3 rounded-lg border bg-card px-4 py-3 text-sm"><CircleCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" /> {r}</li>)}
               </ul>
+              {entry.resultsNote && <p className="mt-3 text-sm italic text-muted-foreground">{entry.resultsNote}</p>}
             </div>
             <div>
               <h2 className="mb-3 font-semibold">Tech stack</h2>
@@ -76,7 +97,11 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         </div>
         {next && <Link href={`/work/${next.slug}`} className="mt-14 inline-flex items-center gap-2 text-accent">Next: {next.title} <ArrowRight aria-hidden className="size-4" /></Link>}
       </Section>
-      <CtaBanner title="Have a task like this?" text="Tell us the steps you repeat today and we will say which of them can run on their own." />
+      <CtaBanner
+        title={entry.ctaTitle ?? "Have a task like this?"}
+        text="Tell us the steps you repeat today and we will say which of them can run on their own."
+        primary={entry.ctaLabel ? { label: entry.ctaLabel, href: "/contact" } : undefined}
+      />
     </>
   );
 }
