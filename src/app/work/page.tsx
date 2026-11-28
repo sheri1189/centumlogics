@@ -14,6 +14,7 @@ export default function Work() {
     title: w.title,
     summary: w.summary,
     category: w.category,
+    status: w.status,
     image: w.cover && pngSize(w.cover) ? w.cover : undefined,
     meta: w.industry ?? "",
     tags: [w.industry, ...(w.services ?? []).map((s) => getService(s)?.title)].filter((t): t is string => !!t),

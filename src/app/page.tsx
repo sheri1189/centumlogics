@@ -9,6 +9,7 @@ import { Orbit } from "@/components/sections/orbit";
 import { Hero } from "@/components/sections/hero";
 import { CtaBanner, Eyebrow, Heading, JsonLd, Section } from "@/components/sections/primitives";
 import { AssistantButton } from "@/components/site/assistant-button";
+import { StatusBadge } from "@/components/sections/status-badge";
 import { QuestionChips } from "@/components/site/question-chips";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { beforeAfter, faqs, processSteps, stats, techStack, testimonials, whyUs } from "@/data/home";
@@ -146,7 +147,10 @@ export default function Home() {
                 )}
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <span className="w-fit rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">{w.category}</span>
+                <div className="flex flex-wrap gap-2">
+                  <span className="w-fit rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">{w.category}</span>
+                  {w.status && <StatusBadge status={w.status} />}
+                </div>
                 <h3 className="mt-4 text-xl font-semibold">{w.title}</h3>
                 <p className="mt-3 flex-1 text-sm text-muted-foreground">{w.summary}</p>
                 <span className="mt-5 flex items-center gap-2 text-sm text-accent">View case study <ArrowRight aria-hidden className="size-4" /></span>

@@ -1,0 +1,79 @@
+---
+title: "COD Store Autopilot: Stopping Fake and Returned Cash-on-Delivery Orders Before Dispatch"
+client: "Internal R&D"
+category: "AI Automation"
+industry: "Ecommerce & Retail"
+industrySlug: "ecommerce-retail"
+services: ["ai-workflow-automation", "ai-voice-and-whatsapp-agents", "generative-ai-integration"]
+stack: ["n8n", "Google Gemini API", "WhatsApp Cloud API", "Google Sheets", "Gmail", "Webhooks", "JavaScript"]
+summary: "A 53-step n8n system that scores every cash-on-delivery order for risk, checks the address with AI, confirms risky orders with the customer on WhatsApp in Roman Urdu, follows up automatically, and reports to the owner every night."
+cover: "/work/cod-autopilot-workflow.png"
+gallery: ["/work/cod-autopilot-orders.png", "/work/cod-autopilot-alert.png", "/work/cod-autopilot-report.png"]
+captions: ["Part A in n8n: new order intake", "Part B in n8n: understanding customer replies on WhatsApp", "Parts C and D in n8n: hourly follow-up and the nightly report"]
+status: "Pilot-ready. Risk engine tested; WhatsApp module in testing."
+featured: true
+resultsTitle: "What the system does"
+galleryTitle: "Inside the workflow"
+results:
+  - "Risk score from 0 to 100 for every COD order, with plain-language reasons"
+  - "AI reads Pakistani addresses in English, Urdu and Roman Urdu and flags vague ones"
+  - "Customer history remembers who returned or cancelled parcels before"
+  - "Risky orders are confirmed on WhatsApp before a rider is ever booked"
+  - "Customer replies like 'han ji bhej dein' or 'nahi chahiye' are understood by AI"
+  - "Every order, reply and follow-up is logged; the owner gets a nightly report"
+resultsNote: "Built and tested internally. Results from a live store will be added after the pilot."
+date: "2026-11"
+modules:
+  - { key: "A", title: "New order intake", text: "Checks, scores and routes every new order." }
+  - { key: "B", title: "WhatsApp replies", text: "Understands the customer and updates the order." }
+  - { key: "C", title: "Automatic follow-up", text: "Reminds, then escalates when nobody answers." }
+  - { key: "D", title: "Nightly report", text: "Tells the owner what happened today." }
+steps:
+  - title: "A. New order intake"
+    items:
+      - "A new order arrives (Shopify-compatible format)"
+      - "Duplicate orders are detected and skipped"
+      - "The phone number is normalised and customer history looked up"
+      - "Google Gemini checks whether a rider could find the address, and writes a polite Roman Urdu question if details are missing"
+      - "A risk score combines phone, address check, delivery history and order value"
+      - "The order and the customer record are saved"
+      - "Low risk goes to ready to ship; medium and high get a WhatsApp confirmation; high also emails the owner"
+  - title: "B. Customer replies on WhatsApp"
+    items:
+      - "Messages arrive through the official WhatsApp Cloud API webhook"
+      - "The customer's pending order is found"
+      - "Gemini reads the reply in English, Urdu or Roman Urdu: confirm, cancel, new address or question"
+      - "The order is updated and the customer gets an instant reply; cancellations are added to history and questions go to the owner"
+  - title: "C. Automatic follow-up (every hour)"
+    items:
+      - "No reply after 6 hours sends one reminder"
+      - "No reply after 24 hours marks the order and alerts the owner"
+  - title: "D. Nightly report"
+    items:
+      - "Orders, risk levels, confirmations and cancellations before dispatch"
+      - "An estimated courier cost saved, using the owner's own return-cost figure"
+roadmap:
+  - { title: "Smart Courier Booking", text: "Book the courier with the best delivery history for that city." }
+  - { title: "Failed Delivery Rescue", text: "Message the customer the moment a delivery attempt fails." }
+  - { title: "COD Cash Reconciliation", text: "Match courier payment statements against delivered orders and flag missing cash." }
+  - { title: "Checkout Rescue", text: "Friendly WhatsApp follow-up for abandoned checkouts, only for customers who opted in." }
+ctaTitle: "Run a COD store? Let's stop fake orders before they cost you."
+ctaLabel: "Book a free consultation"
+---
+
+## The challenge
+
+In Pakistan, India and the Gulf, most online orders are cash on delivery. Some customers never pick up the phone, give incomplete addresses like "near the mosque", or refuse the parcel at the door.
+
+The store pays the courier both ways, the stock is stuck for weeks, and small stores rarely know how much this is costing them.
+
+## What we built
+
+Four connected workflows in n8n: one takes in new orders, one handles WhatsApp replies, one follows up every hour and one reports to the owner each night. The steps of each are laid out above.
+
+## Built to be safe
+
+- The AI never cancels an order on its own: only the customer's own reply does.
+- If WhatsApp cannot be reached, the order is marked for a manual call instead of failing silently.
+- If the AI does not answer, the address check falls back to simple rules.
+- Business-initiated WhatsApp messages use Meta-approved templates.

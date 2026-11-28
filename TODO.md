@@ -10,7 +10,10 @@
 - [ ] public/work/promise-tracker-digest.png shows the test email, not the daily digest. Replace and update the caption
 - [ ] Watchdog alert screenshot contains Roman Urdu text ("page par nahi mila") - retake with English text
 - [ ] Promise tracker sheet shows each promise twice (test run processed twice) - retake or fix the workflow
-- [ ] Brief mentioned five AI Automation case studies; only four have been received
+- [x] COD Store Autopilot (flagship); there are now five AI Automation case studies
+- [ ] COD screenshots: many n8n nodes show red warning triangles - configure, run and retake
+- [ ] COD gallery file names do not match their content (orders = part A, alert = part B, report = parts C and D). Add real screenshots of the orders sheet, alert email and nightly report, then update captions
+- [ ] COD: add live-store results after the pilot
 - [ ] Confirm the screenshot and wording may be public for this confidential client
 - [ ] Real testimonials (src/data/home.ts) - section hidden while empty
 - [ ] Extra stats, if any (src/data/home.ts)

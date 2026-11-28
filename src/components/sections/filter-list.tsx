@@ -5,8 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
+import { StatusBadge } from "./status-badge";
 
-export type ListItem = { href: string; title: string; summary: string; meta: string; tags: string[]; category?: string; image?: string };
+export type ListItem = { href: string; title: string; summary: string; meta: string; tags: string[]; category?: string; image?: string; status?: string };
 
 export function FilterList({ items, search, categories }: { items: ListItem[]; search?: boolean; categories?: string[] }) {
   // With search on (the blog), the first result is shown large.
@@ -58,7 +59,12 @@ export function FilterList({ items, search, categories }: { items: ListItem[]; s
               </span>
               )}
               <div className="flex flex-1 flex-col p-6">
-                {i.category && <span className="mb-3 w-fit rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">{i.category}</span>}
+                {i.category && (
+                  <div className="mb-3 flex flex-wrap gap-2">
+                    <span className="w-fit rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">{i.category}</span>
+                    {i.status && <StatusBadge status={i.status} />}
+                  </div>
+                )}
                 <span className="font-mono text-xs text-accent">{i.meta}</span>
                 <h2 className={`mt-4 font-semibold ${search && n === 0 ? "text-2xl md:text-3xl" : "text-xl"}`}>{i.title}</h2>
                 <span className="mt-3 flex-1 text-sm text-muted-foreground">{i.summary}</span>

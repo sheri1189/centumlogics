@@ -4,6 +4,7 @@ import { Chips, FeatureGrid, ServiceCard, Timeline } from "@/components/sections
 import { FaqList } from "@/components/sections/faq";
 import { CtaBanner, CtaButtons, Heading, JsonLd, PageHero, Section } from "@/components/sections/primitives";
 import { categoryLabels, getService, services } from "@/data/services";
+import { StatusBadge } from "@/components/sections/status-badge";
 import { company } from "@/data/site";
 import { getEntries } from "@/lib/content";
 import { pageMeta } from "@/lib/metadata";
@@ -48,6 +49,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <li key={w.slug}>
               <Link href={`/work/${w.slug}`} className="card-hover block h-full rounded-2xl border border-accent/40 bg-card p-6">
                 <span className="font-mono text-xs uppercase tracking-widest text-accent">A project we built</span>
+                {w.status && <StatusBadge status={w.status} className="ml-3" />}
                 <span className="mt-2 block font-heading text-xl font-semibold">{w.title}</span>
                 <span className="mt-2 block text-sm text-muted-foreground">{w.summary}</span>
               </Link>

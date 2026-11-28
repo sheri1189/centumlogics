@@ -25,6 +25,13 @@ export type Entry = {
   stages?: { name: string; days: number }[];
   ctaTitle?: string;
   ctaLabel?: string;
+  status?: string;
+  featured?: boolean;
+  industrySlug?: string;
+  resultsTitle?: string;
+  galleryTitle?: string;
+  modules?: { key: string; title: string; text: string }[];
+  roadmap?: { title: string; text: string }[];
   readingTime: number;
   toc: { id: string; text: string }[];
 };
@@ -47,7 +54,7 @@ export function getEntries(kind: Kind): Entry[] {
         toc: [...content.matchAll(/^## (.+)$/gm)].map((m) => ({ text: m[1].trim(), id: slugger.slug(m[1].trim()) })),
       };
     })
-    .sort((a, b) => b.date.localeCompare(a.date) || (b.order ?? 0) - (a.order ?? 0));
+    .sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || b.date.localeCompare(a.date) || (b.order ?? 0) - (a.order ?? 0));
 }
 
 export const getEntry = (kind: Kind, slug: string) => getEntries(kind).find((e) => e.slug === slug);
