@@ -55,3 +55,18 @@
 - [ ] App is branded "AI Receptionist" while the landing page says "PhonaticAgent"
 - [ ] The landing page and app show prices; screenshots with prices were cropped out
 
+## Dudu mobile app case study
+- [ ] The settings screen shows "Automatic" plus 7 languages; page says "8 language options" - confirm, or is a language missing?
+- [ ] Better screenshots with realistic sample data (report shows $0, entries show very large amounts)
+- [ ] Confirm the client agrees to the app name and screens being public
+- [ ] App store links, once published
+
+## PDFNova case study
+- [ ] Confirm exact stack with Hasan: database, queue, storage, OCR engine, hosting
+- [x] Live URL confirmed by you: https://test.reshortai.com
+- [ ] The API docs on the product show pdfnova.app as base URL - check which domain is intended long term
+- [ ] After changing the URL, re-run scripts/capture-pdfnova-mobile.mjs with PDFNOVA_URL
+- [ ] Mobile capture: all pages captured; no failures
+- [ ] Product bug seen: /developers overflows to the right on a phone
+- [ ] Confirm the client label ("Centumlogics build")
+

@@ -9,6 +9,8 @@ import { Hero } from "@/components/sections/hero";
 import { CtaBanner, Eyebrow, Heading, JsonLd, Section } from "@/components/sections/primitives";
 import { AssistantButton } from "@/components/site/assistant-button";
 import { StatusBadge } from "@/components/sections/status-badge";
+import { LaptopThumb } from "@/components/sections/laptop-mockup";
+import { PhoneThumb } from "@/components/sections/phone-mockup";
 import { WorkflowArt } from "@/components/sections/workflow-art";
 import { QuestionChips } from "@/components/site/question-chips";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -135,11 +137,17 @@ export default function Home() {
       </Section>
 
       <Section className="bg-surface">
-        <Heading eyebrow="Featured work" title="What we have built" text="Our own AI product, followed by working automation builds." />
+        <Heading eyebrow="Featured work" title="What we have built" text="An AI receptionist, a document platform and a voice-first mobile app we have built." />
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {work.map((w) => (
             <Link key={w.slug} href={`/work/${w.slug}`} className="card-hover flex flex-col overflow-hidden rounded-2xl border bg-card">
-              {w.visual && <WorkflowArt nodes={w.visual} title={w.title} className="border-b" />}
+              {w.laptopThumb ? (
+                <LaptopThumb src={w.laptopThumb} alt={`${w.title} website`} className="border-b" />
+              ) : w.phoneThumb ? (
+                <PhoneThumb src={w.phoneThumb} alt={`${w.title} app screen`} className="border-b" />
+              ) : (
+                w.visual && <WorkflowArt nodes={w.visual} title={w.title} className="border-b" />
+              )}
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex flex-wrap gap-2">
                   <span className="w-fit rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">{w.category}</span>

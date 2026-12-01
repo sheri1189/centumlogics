@@ -3,10 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Chips } from "@/components/sections/cards";
 import { Stages, StepDiagram } from "@/components/sections/case-study";
+import { MobileSections, PhoneHero } from "@/components/sections/mobile-sections";
 import { PageIcon } from "@/components/sections/icons";
 import { CtaBanner, CtaButtons, Heading, JsonLd, PageHero, Section } from "@/components/sections/primitives";
 import { ProductCover, ProductSections } from "@/components/sections/product-sections";
 import { Button } from "@/components/ui/button";
+import { ShowcaseHero, ShowcaseSections } from "@/components/sections/showcase-sections";
 import { StatusBadge } from "@/components/sections/status-badge";
 import { WorkflowArt } from "@/components/sections/workflow-art";
 import { getService } from "@/data/services";
@@ -36,7 +38,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
 
   return (
     <>
-      <PageHero icon={Briefcase} eyebrow={[entry.category, entry.subcategory, entry.industry].filter(Boolean).join(" · ")} title={entry.title} text={entry.summary}>
+      <PageHero icon={Briefcase} aside={entry.heroPhones ? <PhoneHero screens={entry.heroPhones} /> : entry.showcaseHero ? <ShowcaseHero entry={entry} /> : undefined} eyebrow={[entry.category, entry.subcategory, entry.industry].filter(Boolean).join(" · ")} title={entry.title} text={entry.summary}>
         {entry.status && <StatusBadge status={entry.status} full className="mb-4" />}
         <p className="mb-6 text-sm text-muted-foreground">
           Client: {entry.client}
@@ -44,7 +46,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         </p>
         {entry.liveUrl ? (
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Button asChild size="xl"><a href={entry.liveUrl} target="_blank" rel="noopener"><ExternalLink aria-hidden /> Visit live product<span className="sr-only"> (opens in a new tab)</span></a></Button>
+            <Button asChild size="xl"><a href={entry.liveUrl} target="_blank" rel="noopener"><ExternalLink aria-hidden /> {entry.liveButton ?? "Visit live product"}<span className="sr-only"> (opens in a new tab)</span></a></Button>
             <Button asChild size="xl" variant="outline"><Link href="/contact"><CalendarCheck aria-hidden /> {entry.ctaLabel}</Link></Button>
           </div>
         ) : (
@@ -89,6 +91,8 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       )}
 
       <ProductSections entry={entry} />
+      <MobileSections entry={entry} />
+      <ShowcaseSections entry={entry} />
 
       <Section className="bg-surface">
         <div className="grid gap-12 lg:grid-cols-[1fr_20rem]">
@@ -100,6 +104,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
                 <p className="text-sm text-muted-foreground">{entry.role}</p>
               </div>
             )}
+            {entry.results && (
             <div>
               <h2 className="mb-3 font-semibold">{entry.resultsTitle ?? "Results"}</h2>
               <ul className="space-y-2">
@@ -107,6 +112,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
               </ul>
               {entry.resultsNote && <p className="mt-3 text-sm italic text-muted-foreground">{entry.resultsNote}</p>}
             </div>
+            )}
             <div>
               <h2 className="mb-3 font-semibold">Tech stack</h2>
               <Chips items={entry.stack ?? []} />

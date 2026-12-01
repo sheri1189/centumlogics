@@ -28,7 +28,7 @@ export function ProductSections({ entry }: { entry: Entry }) {
     <>
       {entry.features && (
         <Section className="bg-surface">
-          <Heading eyebrow="Key features" title="What the receptionist does" />
+          <Heading eyebrow="Key features" title={entry.featuresTitle ?? "What the receptionist does"} />
           <FeatureGrid items={entry.features} />
         </Section>
       )}
@@ -50,7 +50,7 @@ export function ProductSections({ entry }: { entry: Entry }) {
       )}
       {entry.trust && (
         <Section>
-          <Heading eyebrow="Trust and safety" title="Safety and data, built in" />
+          <Heading eyebrow="Trust and safety" title={entry.trustTitle ?? "Safety and data, built in"} />
           <FeatureGrid items={entry.trust} />
           <div className="mt-12">
             <ScreenGallery screens={screensOf(entry, "account")} />

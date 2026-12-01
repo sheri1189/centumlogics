@@ -60,18 +60,19 @@ export function CtaButtons({
   );
 }
 
-export function PageHero({ eyebrow, title, text, children, icon: Icon = Sparkles }: { eyebrow: string; title: React.ReactNode; text: string; children?: React.ReactNode; icon?: LucideIcon }) {
+export function PageHero({ eyebrow, title, text, children, icon: Icon = Sparkles, aside }: { eyebrow: string; title: React.ReactNode; text: string; children?: React.ReactNode; icon?: LucideIcon; aside?: React.ReactNode }) {
   return (
     <section className="section-art pb-20 pt-36 md:pt-44">
       <div aria-hidden className="absolute inset-0 -z-10 bg-glow" />
       <Network density={0.8} />
-      <div className="container-x grid animate-rise items-center gap-12 lg:grid-cols-[1fr_18rem]">
+      <div className={`container-x grid animate-rise items-center gap-12 ${aside ? "lg:grid-cols-[1fr_30rem]" : "lg:grid-cols-[1fr_18rem]"}`}>
         <div>
         <Eyebrow>{eyebrow}</Eyebrow>
         <h1 className="max-w-4xl text-4xl font-semibold leading-[1.08] text-balance md:text-6xl">{title}</h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{text}</p>
         {children && <div className="mt-8">{children}</div>}
         </div>
+        {aside ?? (
         <div aria-hidden className="relative mx-auto hidden size-72 place-items-center lg:grid">
           <div className="animate-orbit absolute inset-0 rounded-full border border-dashed border-accent/40">
             <span className="absolute -top-1.5 left-1/2 size-3 rounded-full bg-accent shadow-[0_0_20px_var(--accent)]" />
@@ -83,6 +84,7 @@ export function PageHero({ eyebrow, title, text, children, icon: Icon = Sparkles
             <Icon className="size-12 text-accent" />
           </div>
         </div>
+        )}
       </div>
     </section>
   );

@@ -32,6 +32,21 @@ export type Entry = {
   platform?: string;
   screens?: { group: string; src: string; alt: string; caption: string }[];
   ctaText?: string;
+  liveButton?: string;
+  featuresTitle?: string;
+  trustTitle?: string;
+  pipelineTitle?: string;
+  showcaseHero?: { laptop: string; laptopAlt: string; phone: string; phoneAlt: string };
+  showcase?: { eyebrow: string; title: string; text?: string; layout: "row" | "grid"; items: { type: "laptop" | "phone" | "menu"; image: string; alt: string; caption: string }[] }[];
+  architecture?: { flow: string[]; parts: { title: string; text: string }[] };
+  // Mobile app case studies
+  phoneThumb?: string;
+  laptopThumb?: string;
+  heroPhones?: { src: string; alt: string }[];
+  pipeline?: { title: string; text: string }[];
+  appFeatures?: { title: string; points: string[]; screens: { src: string; alt: string }[] }[];
+  highlights?: string[];
+  phoneGallery?: { src: string; alt: string; caption: string }[];
   results?: string[];
   client?: string;
   order?: number;

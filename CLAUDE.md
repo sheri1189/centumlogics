@@ -60,7 +60,13 @@ Rebuild the website as a premium AI agency site. AI is the hero of the brand. So
 - US English.
 
 ## Product case study (PhonaticAgent)
-`src/content/work/ai-receptionist.mdx` is the flagship. It may use screenshots (client request), shown with `screen-gallery.tsx`; extra sections come from `product-sections.tsx`. Never publish names, emails, IPs, prices or internal finances in its screenshots; raw captures stay in `private-screenshots/`. Do not mention PHP or Laravel.
+`src/content/work/ai-receptionist.mdx` is the flagship. It may use screenshots (client request), always inside `LaptopMockup` (`screen-gallery.tsx`); extra sections come from `product-sections.tsx`. Never publish names, emails, IPs, prices or internal finances in its screenshots; raw captures stay in `private-screenshots/`. Do not mention PHP or Laravel.
+
+## Mobile app case study (Dudu)
+`src/content/work/dudu-voice-expense-app.mdx`. Screenshots are always shown inside `PhoneMockup` (`phone-mockup.tsx`); sections come from `mobile-sections.tsx`. Never name the client; blur emails in screenshots.
+
+## Web platform case study (PDFNova)
+`src/content/work/pdfnova.mdx`. Reusable frames in `src/components/mockups/` (`LaptopFrame`, `PhoneFrame`, `DeviceShowcase`, `Lightbox`). Images are generated: `node scripts/prepare-pdfnova-images.mjs` (from `private-screenshots/pdfnova`) and `node scripts/capture-pdfnova-mobile.mjs` (env `PDFNOVA_URL`).
 
 ## Automation case study format
 Template page: `src/content/work/cod-store-autopilot.mdx`. Follow it for every new automation case study.

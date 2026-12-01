@@ -1,0 +1,92 @@
+---
+title: "Dudu - Voice-First Income & Expense Tracker"
+seoTitle: "Dudu: Voice Expense Tracker App Case Study"
+seoDescription: "A mobile app where users record income and expenses by speaking and ask money questions out loud. Built for iOS and Android with AI."
+client: "Confidential client"
+category: "Software Development"
+subcategory: "Mobile App · AI · Voice · FinTech"
+industry: "iOS & Android"
+services: ["mobile-app-development", "generative-ai-integration", "custom-software-development"]
+stack: ["React Native (Expo)", "TypeScript", "Python", "Flask REST API", "MySQL", "Speech-to-Text (Groq Whisper)", "LLM tool calling", "Expo Speech (text-to-speech)", "Secure token auth"]
+summary: "A mobile app where users record income and expenses just by speaking, and ask their money questions out loud."
+featured: true
+date: "2026-12"
+order: 90
+phoneThumb: "/work/mobile_app/talk.jpg"
+heroPhones:
+  - { src: "/work/mobile_app/entries.jpg", alt: "Dudu entries list grouped by day with search and filters" }
+  - { src: "/work/mobile_app/talk.jpg", alt: "Dudu talk screen with this month's totals, example sentences and a large microphone button" }
+  - { src: "/work/mobile_app/report.jpg", alt: "Dudu ledger report with period filters, totals and running balance" }
+pipeline:
+  - { title: "Record", text: "The app captures a short voice clip." }
+  - { title: "Transcribe", text: "Speech is turned into text on the server." }
+  - { title: "Understand", text: "An LLM picks exactly one action through structured tool calling: add, totals, report, undo or answer." }
+  - { title: "Validate and execute", text: "The Flask backend checks amounts and dates and does all the maths in the database." }
+  - { title: "Reply", text: "A short confirmation is shown on screen and spoken aloud." }
+appFeatures:
+  - title: "Talk to Dudu"
+    screens: [{ src: "/work/mobile_app/talk.jpg", alt: "Talk screen with income, expense and balance for the month and a large microphone button" }]
+    points:
+      - "A big microphone button you can reach with one thumb"
+      - "This month's income, expense and balance at the top"
+      - "A \"Type instead\" option when speaking is not convenient"
+  - title: "Smart entries list"
+    screens: [{ src: "/work/mobile_app/entries.jpg", alt: "Entries grouped by day with daily totals, search box and filter chips" }]
+    points:
+      - "Grouped by day with daily totals"
+      - "Search by description or person"
+      - "Filter by income, expense or category"
+      - "A microphone icon marks entries added by voice"
+  - title: "Ledger report"
+    screens: [{ src: "/work/mobile_app/report.jpg", alt: "Ledger report with period chips, totals, expenses by category and opening and closing balance" }]
+    points:
+      - "This week, this month, last month, this year or a custom range"
+      - "Totals and expenses by category"
+      - "Opening and closing balance with a running balance"
+  - title: "Add and edit by hand"
+    screens:
+      - { src: "/work/mobile_app/add-expense.jpg", alt: "Add expense form with amount, date shortcuts, category chips, description and payee" }
+      - { src: "/work/mobile_app/add-income.jpg", alt: "Add income form with amount, date shortcuts, category chips, description and source" }
+    points:
+      - "Quick date chips: Today, Yesterday and minus 7 days"
+      - "Category chips for expenses and income"
+      - "Description and person or place"
+  - title: "Built for a global audience"
+    screens: [{ src: "/work/mobile_app/settings.jpg", alt: "Settings screen with saving mode, language options and currencies" }]
+    points:
+      - "8 language options, including English, Español, Français, Deutsch and Arabic"
+      - "10 currencies: USD, EUR, GBP, CAD, AUD, CHF, AED, SAR, INR and PKR"
+      - "\"Save directly\" or \"Ask first\" mode, with a 10-second Undo"
+      - "Spoken replies on or off, automatic timezone and week start setting"
+      - "In-app account deletion, privacy and terms pages for store compliance"
+highlights:
+  - "One codebase for iOS and Android"
+  - "Logging an entry takes a single spoken sentence"
+  - "Totals always come from the database, never from the AI"
+  - "Ready for public app-store launch: email verification, account deletion, privacy policy"
+phoneGallery:
+  - { src: "/work/mobile_app/talk.jpg", alt: "Talk screen", caption: "Talk" }
+  - { src: "/work/mobile_app/entries.jpg", alt: "Entries list", caption: "Entries" }
+  - { src: "/work/mobile_app/report.jpg", alt: "Ledger report", caption: "Report" }
+  - { src: "/work/mobile_app/add-expense.jpg", alt: "Add expense form", caption: "Add expense" }
+  - { src: "/work/mobile_app/add-income.jpg", alt: "Add income form", caption: "Add income" }
+  - { src: "/work/mobile_app/settings.jpg", alt: "Settings screen", caption: "Settings" }
+ctaTitle: "Want a voice-first app like this?"
+ctaText: "Tell us what your users find tedious today and we will say where voice and AI can help."
+ctaLabel: "Book a free call"
+---
+
+## The challenge
+
+People stop using expense trackers because typing every coffee and fuel stop is tedious.
+
+The client wanted an app where logging money takes one tap and one sentence, for a worldwide audience using several languages and currencies.
+
+## The solution
+
+Tap the microphone and say "I spent 20 on coffee yesterday". Dudu understands it, saves it with the right amount, date and category, and confirms by voice and on screen.
+
+- **Several entries at once:** "20 on lunch, 15 on a taxi and a client paid me 300".
+- **Questions out loud:** "How much did I spend this week?" gets a spoken and on-screen total.
+- **Reports by voice:** "Show me this month's report" opens a ledger with income, expense, balance and a running balance.
+- **No guessing:** if something is unclear, such as "add 500", Dudu asks a short follow-up.

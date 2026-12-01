@@ -16,6 +16,8 @@ export default function Work() {
     category: w.category,
     status: w.status,
     visual: w.visual,
+    phone: w.phoneThumb,
+    laptop: w.laptopThumb,
     meta: w.industry ?? "",
     tags: [w.industry, ...(w.services ?? []).map((s) => getService(s)?.title)].filter((t): t is string => !!t),
   }));

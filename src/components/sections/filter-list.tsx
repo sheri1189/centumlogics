@@ -4,10 +4,12 @@ import { Search, ArrowRight, BookOpen } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
+import { LaptopThumb } from "./laptop-mockup";
+import { PhoneThumb } from "./phone-mockup";
 import { StatusBadge } from "./status-badge";
 import { WorkflowArt, type ArtNode } from "./workflow-art";
 
-export type ListItem = { href: string; title: string; summary: string; meta: string; tags: string[]; category?: string; visual?: ArtNode[]; status?: string };
+export type ListItem = { href: string; title: string; summary: string; meta: string; tags: string[]; category?: string; visual?: ArtNode[]; phone?: string; laptop?: string; status?: string };
 
 export function FilterList({ items, search, categories }: { items: ListItem[]; search?: boolean; categories?: string[] }) {
   // With search on (the blog), the first result is shown large.
@@ -47,7 +49,11 @@ export function FilterList({ items, search, categories }: { items: ListItem[]; s
         {shown.map((i, n) => (
           <li key={i.href} className={search && n === 0 ? "sm:col-span-2 lg:col-span-3" : undefined}>
             <Link href={i.href} className={`card-hover flex h-full flex-col overflow-hidden rounded-2xl border bg-card ${search && n === 0 ? "lg:flex-row" : ""}`}>
-              {i.visual ? (
+              {i.laptop ? (
+                <LaptopThumb src={i.laptop} alt={`${i.title} website`} className="shrink-0 border-b" />
+              ) : i.phone ? (
+                <PhoneThumb src={i.phone} alt={`${i.title} app screen`} className="shrink-0 border-b" />
+              ) : i.visual ? (
                 <WorkflowArt nodes={i.visual} title={i.title} className="shrink-0 border-b" />
               ) : (
               <span aria-hidden className={`relative block shrink-0 overflow-hidden border-b bg-surface bg-glow ${search && n === 0 ? "h-48 lg:h-auto lg:w-1/2 lg:border-b-0 lg:border-r" : "h-32"}`}>

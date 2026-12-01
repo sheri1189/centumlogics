@@ -26,6 +26,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-whatsapp: var(--whatsapp);
+  --color-bezel: var(--bezel);
+  --color-screen: var(--screen);
   --font-sans: var(--font-inter);
   --font-heading: var(--font-sora);
   --font-mono: var(--font-jetbrains);
@@ -64,6 +66,8 @@
   --glow-teal: rgb(40 160 175 / 28%);
   --radius: 0.75rem;
   --whatsapp: #128c4b;
+  --bezel: #05090a;
+  --screen: #f5f7fb;
 }
 
 @layer base {
