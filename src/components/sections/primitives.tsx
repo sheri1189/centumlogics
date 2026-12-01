@@ -1,5 +1,5 @@
 import { PageIcon } from "@/components/sections/icons";
-import { ArrowRight, Sparkles, type LucideIcon, Bot, CalendarCheck, Check, MessageCircle, Workflow } from "lucide-react";
+import { ArrowRight, ExternalLink, Sparkles, type LucideIcon, Bot, CalendarCheck, Check, MessageCircle, Workflow } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -49,7 +49,11 @@ export function CtaButtons({
       </Button>
       {secondary && (
         <Button asChild size="xl" variant="outline">
-          <Link href={secondary.href}><PageIcon href={secondary.href} /> {secondary.label}</Link>
+          {secondary.href.startsWith("http") ? (
+            <a href={secondary.href} target="_blank" rel="noopener"><ExternalLink aria-hidden /> {secondary.label}</a>
+          ) : (
+            <Link href={secondary.href}><PageIcon href={secondary.href} /> {secondary.label}</Link>
+          )}
         </Button>
       )}
     </div>
@@ -95,7 +99,8 @@ export function CtaBanner({
   title = "Let's put AI to work in your business.",
   text = "Tell us the task that eats your team's time. We will tell you honestly what can be automated.",
   primary = { label: "Request a Quote", href: "/request-a-quote" },
-}: { title?: string; text?: string; primary?: { label: string; href: string } }) {
+  secondary,
+}: { title?: string; text?: string; primary?: { label: string; href: string }; secondary?: { label: string; href: string } }) {
   return (
     <Section>
       <Reveal>
@@ -112,7 +117,7 @@ export function CtaBanner({
           </p>
           <h2 className="mx-auto max-w-2xl text-3xl font-semibold text-balance md:text-5xl">{title}</h2>
           <p className="mx-auto mb-8 mt-5 max-w-xl text-muted-foreground">{text}</p>
-          <CtaButtons center primary={primary} secondary={primary.href === "/contact" ? { label: "Request a Quote", href: "/request-a-quote" } : { label: "Contact Us", href: "/contact" }} />
+          <CtaButtons center primary={primary} secondary={secondary ?? (primary.href === "/contact" ? { label: "Request a Quote", href: "/request-a-quote" } : { label: "Contact Us", href: "/contact" })} />
           <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
             {["Free first consultation", "Scope agreed in writing", "Human approval built in"].map((point) => (
               <li key={point} className="flex items-center gap-2"><Check aria-hidden className="size-4 text-accent" /> {point}</li>

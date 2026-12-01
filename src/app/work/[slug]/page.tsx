@@ -1,13 +1,16 @@
-import { ArrowRight, Briefcase, CircleCheck } from "lucide-react";
+import { ArrowRight, Briefcase, CalendarCheck, CircleCheck, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Chips } from "@/components/sections/cards";
 import { Stages, StepDiagram } from "@/components/sections/case-study";
 import { PageIcon } from "@/components/sections/icons";
-import { CtaBanner, CtaButtons, Heading, PageHero, Section } from "@/components/sections/primitives";
+import { CtaBanner, CtaButtons, Heading, JsonLd, PageHero, Section } from "@/components/sections/primitives";
+import { ProductCover, ProductSections } from "@/components/sections/product-sections";
+import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/sections/status-badge";
 import { WorkflowArt } from "@/components/sections/workflow-art";
 import { getService } from "@/data/services";
+import { company } from "@/data/site";
 import { getEntries, getEntry } from "@/lib/content";
 import { pageMeta } from "@/lib/metadata";
 
@@ -16,7 +19,10 @@ export const generateStaticParams = () => getEntries("work").map((e) => ({ slug:
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const e = getEntry("work", (await params).slug);
-  return e ? { ...pageMeta(e.title, e.summary, `/work/${e.slug}`), twitter: { card: "summary_large_image" } } : {};
+  if (!e) return {};
+  const meta = pageMeta(e.seoTitle ?? e.title, e.seoDescription ?? e.summary, `/work/${e.slug}`);
+  // A hand-written SEO title is used as it is, without the site name appended.
+  return { ...meta, title: e.seoTitle ? { absolute: e.seoTitle } : meta.title, twitter: { card: "summary_large_image" } };
 }
 
 export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
@@ -36,19 +42,30 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           Client: {entry.client}
           {entry.industrySlug && <> · <Link href={`/industries/${entry.industrySlug}`} className="text-accent underline">{entry.industry}</Link></>}
         </p>
-        <CtaButtons primary={{ label: "Request a Quote", href: "/request-a-quote" }} />
+        {entry.liveUrl ? (
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Button asChild size="xl"><a href={entry.liveUrl} target="_blank" rel="noopener"><ExternalLink aria-hidden /> Visit live product<span className="sr-only"> (opens in a new tab)</span></a></Button>
+            <Button asChild size="xl" variant="outline"><Link href="/contact"><CalendarCheck aria-hidden /> {entry.ctaLabel}</Link></Button>
+          </div>
+        ) : (
+          <CtaButtons primary={{ label: "Request a Quote", href: "/request-a-quote" }} />
+        )}
       </PageHero>
+      {entry.liveUrl && (
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: entry.liveName, applicationCategory: "BusinessApplication", operatingSystem: "Web", url: entry.liveUrl, description: entry.summary, creator: { "@type": "Organization", name: company.name, url: company.url } }} />
+      )}
+      <ProductCover entry={entry} />
 
       {entry.visual && (
         <Section>
-          <Heading eyebrow="The workflow" title="How it connects" text="A simplified diagram of the n8n workflow." />
+          <Heading eyebrow="The workflow" title="How it connects" text={entry.visualText ?? "A simplified diagram of the n8n workflow."} />
           <WorkflowArt nodes={entry.visual} title={entry.title} className="mx-auto max-w-3xl rounded-3xl border shadow-[0_30px_100px_var(--glow-teal)]" />
         </Section>
       )}
 
       {entry.steps && (
         <Section>
-          <Heading eyebrow="Step by step" title="Workflow at a glance" />
+          <Heading eyebrow="Step by step" title={entry.stepsTitle ?? "Workflow at a glance"} />
           {entry.modules && (
             <ul className="mb-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {entry.modules.map((m) => (
@@ -71,10 +88,18 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         </Section>
       )}
 
+      <ProductSections entry={entry} />
+
       <Section className="bg-surface">
         <div className="grid gap-12 lg:grid-cols-[1fr_20rem]">
           <article className="prose-brand min-w-0 max-w-2xl"><Body /></article>
-          <aside className="h-fit space-y-8 lg:sticky lg:top-28">
+          <aside className="h-fit space-y-8">
+            {entry.role && (
+              <div>
+                <h2 className="mb-3 font-semibold">Our role</h2>
+                <p className="text-sm text-muted-foreground">{entry.role}</p>
+              </div>
+            )}
             <div>
               <h2 className="mb-3 font-semibold">{entry.resultsTitle ?? "Results"}</h2>
               <ul className="space-y-2">
@@ -114,8 +139,9 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       )}
       <CtaBanner
         title={entry.ctaTitle ?? "Have a task like this?"}
-        text="Tell us the steps you repeat today and we will say which of them can run on their own."
+        text={entry.ctaText ?? "Tell us the steps you repeat today and we will say which of them can run on their own."}
         primary={entry.ctaLabel ? { label: entry.ctaLabel, href: "/contact" } : undefined}
+        secondary={entry.liveUrl ? { label: `Visit ${entry.liveName}`, href: entry.liveUrl } : undefined}
       />
     </>
   );

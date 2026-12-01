@@ -59,6 +59,9 @@ Rebuild the website as a premium AI agency site. AI is the hero of the brand. So
 - Short paragraphs, scannable headings, one idea per section.
 - US English.
 
+## Product case study (PhonaticAgent)
+`src/content/work/ai-receptionist.mdx` is the flagship. It may use screenshots (client request), shown with `screen-gallery.tsx`; extra sections come from `product-sections.tsx`. Never publish names, emails, IPs, prices or internal finances in its screenshots; raw captures stay in `private-screenshots/`. Do not mention PHP or Laravel.
+
 ## Automation case study format
 Template page: `src/content/work/cod-store-autopilot.mdx`. Follow it for every new automation case study.
 

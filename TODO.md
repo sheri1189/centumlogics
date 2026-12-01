@@ -47,3 +47,11 @@
 - [ ] Data request handler: US deadlines differ from GDPR's one month - have the wording reviewed
 - [ ] Connect the centumlogics.com domain: canonical links and share images point there
 - [ ] Old screenshot files are still in public/work and are publicly reachable - delete if no longer wanted
+
+## PhonaticAgent case study
+- [ ] Confirm exact tech stack with Hasan (src/content/work/ai-receptionist.mdx). The brief listed Laravel (PHP); left out because of the "no PHP" rule - confirm
+- [ ] Confirm SMS status: page says texting starts after US A2P 10DLC registration
+- [ ] Better screenshots with sample data (current ones show zeros and test calls), taken without the support-view banner
+- [ ] App is branded "AI Receptionist" while the landing page says "PhonaticAgent"
+- [ ] The landing page and app show prices; screenshots with prices were cropped out
+

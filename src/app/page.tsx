@@ -22,7 +22,7 @@ const categories: Category[] = ["ai", "software"];
 
 export default function Home() {
   const [featured, ...rest] = servicesIn("ai");
-  const work = getEntries("work").filter((w) => w.category === "AI Automation").slice(0, 3);
+  const work = getEntries("work").slice(0, 3);
 
   return (
     <>
@@ -135,7 +135,7 @@ export default function Home() {
       </Section>
 
       <Section className="bg-surface">
-        <Heading eyebrow="Featured work" title="Automations we have built" text="Working builds from our team in n8n." />
+        <Heading eyebrow="Featured work" title="What we have built" text="Our own AI product, followed by working automation builds." />
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {work.map((w) => (
             <Link key={w.slug} href={`/work/${w.slug}`} className="card-hover flex flex-col overflow-hidden rounded-2xl border bg-card">

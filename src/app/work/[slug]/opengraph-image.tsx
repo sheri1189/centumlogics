@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 import { ogColors } from "@/data/og";
 import { company } from "@/data/site";
@@ -11,6 +13,10 @@ export const generateStaticParams = () => getEntries("work").map((e) => ({ slug:
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const entry = getEntry("work", (await params).slug);
+  if (entry?.ogImage) {
+    const file = path.join(process.cwd(), "public", entry.ogImage);
+    if (fs.existsSync(file)) return new Response(new Uint8Array(fs.readFileSync(file)), { headers: { "content-type": contentType } });
+  }
   const [name, ...rest] = (entry?.title ?? company.name).split(": ");
 
   return new ImageResponse(

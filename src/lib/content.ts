@@ -15,6 +15,23 @@ export type Entry = {
   services?: string[];
   stack?: string[];
   visual?: { icon: string; label: string }[];
+  visualText?: string;
+  stepsTitle?: string;
+  // Product case studies
+  seoTitle?: string;
+  seoDescription?: string;
+  liveUrl?: string;
+  liveName?: string;
+  ogImage?: string;
+  cover?: string;
+  coverAlt?: string;
+  role?: string;
+  features?: { title: string; text: string }[];
+  setup?: { title: string; text: string }[];
+  trust?: { title: string; text: string }[];
+  platform?: string;
+  screens?: { group: string; src: string; alt: string; caption: string }[];
+  ctaText?: string;
   results?: string[];
   client?: string;
   order?: number;
@@ -55,6 +72,15 @@ export function getEntries(kind: Kind): Entry[] {
 }
 
 export const getEntry = (kind: Kind, slug: string) => getEntries(kind).find((e) => e.slug === slug);
+
+/** Size of a PNG in public/, or null when the file is missing or is not really a PNG. */
+export function pngSize(src: string) {
+  const file = path.join(process.cwd(), "public", src);
+  if (!fs.existsSync(file)) return null;
+  const header = fs.readFileSync(file).subarray(0, 24);
+  if (header.length < 24 || header.toString("latin1", 1, 4) !== "PNG") return null;
+  return { width: header.readUInt32BE(16), height: header.readUInt32BE(20) };
+}
 
 export const formatDate = (date: string) =>
   new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
