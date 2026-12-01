@@ -1,13 +1,13 @@
 "use client";
 
 import { Search, ArrowRight, BookOpen } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { StatusBadge } from "./status-badge";
+import { WorkflowArt, type ArtNode } from "./workflow-art";
 
-export type ListItem = { href: string; title: string; summary: string; meta: string; tags: string[]; category?: string; image?: string; status?: string };
+export type ListItem = { href: string; title: string; summary: string; meta: string; tags: string[]; category?: string; visual?: ArtNode[]; status?: string };
 
 export function FilterList({ items, search, categories }: { items: ListItem[]; search?: boolean; categories?: string[] }) {
   // With search on (the blog), the first result is shown large.
@@ -47,10 +47,8 @@ export function FilterList({ items, search, categories }: { items: ListItem[]; s
         {shown.map((i, n) => (
           <li key={i.href} className={search && n === 0 ? "sm:col-span-2 lg:col-span-3" : undefined}>
             <Link href={i.href} className={`card-hover flex h-full flex-col overflow-hidden rounded-2xl border bg-card ${search && n === 0 ? "lg:flex-row" : ""}`}>
-              {i.image ? (
-                <div className="relative h-44 shrink-0 border-b bg-white">
-                  <Image src={i.image} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-contain p-2" />
-                </div>
+              {i.visual ? (
+                <WorkflowArt nodes={i.visual} title={i.title} className="shrink-0 border-b" />
               ) : (
               <span aria-hidden className={`relative block shrink-0 overflow-hidden border-b bg-surface bg-glow ${search && n === 0 ? "h-48 lg:h-auto lg:w-1/2 lg:border-b-0 lg:border-r" : "h-32"}`}>
                 <span className="absolute -right-8 -top-8 size-32 rounded-full border border-accent/40" />

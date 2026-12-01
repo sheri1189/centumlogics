@@ -1,27 +1,4 @@
-import { Expand, ImageOff } from "lucide-react";
-import Image from "next/image";
-import { pngSize } from "@/lib/content";
 import { Reveal } from "./motion";
-
-/** A screenshot that opens full size, or a placeholder while the file is missing. */
-export function Shot({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
-  const size = pngSize(src);
-  return (
-    <figure>
-      {size ? (
-        <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`Open full size: ${alt}`} className="group relative block overflow-hidden rounded-2xl border bg-white p-2 shadow-[0_30px_100px_var(--glow-teal)]">
-          <Image src={src} alt={alt} {...size} sizes="(min-width: 1216px) 1200px, 100vw" className="h-auto w-full" />
-          <span aria-hidden className="absolute right-3 top-3 grid size-8 place-items-center rounded-lg bg-background text-accent opacity-80 transition group-hover:opacity-100"><Expand className="size-4" /></span>
-        </a>
-      ) : (
-        <div className="grid aspect-[2/1] place-items-center rounded-2xl border border-dashed bg-card p-6 text-center text-sm text-muted-foreground">
-          <span><ImageOff aria-hidden className="mx-auto mb-3 size-8 text-highlight" />Screenshot coming soon</span>
-        </div>
-      )}
-      {caption && <figcaption className="mt-3 text-sm text-muted-foreground">{caption}</figcaption>}
-    </figure>
-  );
-}
 
 /** Numbered vertical steps joined by a line. Several groups sit side by side. */
 export function StepDiagram({ groups }: { groups: { title?: string; items: string[] }[] }) {

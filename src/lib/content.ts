@@ -9,17 +9,15 @@ export type Entry = {
   summary: string;
   date: string;
   category?: string;
+  subcategory?: string;
   author?: string;
   industry?: string;
   services?: string[];
   stack?: string[];
+  visual?: { icon: string; label: string }[];
   results?: string[];
   client?: string;
-  cover?: string;
-  flow?: string[];
   order?: number;
-  gallery?: string[];
-  captions?: string[];
   resultsNote?: string;
   steps?: { title?: string; items: string[] }[];
   stages?: { name: string; days: number }[];
@@ -29,7 +27,6 @@ export type Entry = {
   featured?: boolean;
   industrySlug?: string;
   resultsTitle?: string;
-  galleryTitle?: string;
   modules?: { key: string; title: string; text: string }[];
   roadmap?: { title: string; text: string }[];
   readingTime: number;
@@ -58,14 +55,6 @@ export function getEntries(kind: Kind): Entry[] {
 }
 
 export const getEntry = (kind: Kind, slug: string) => getEntries(kind).find((e) => e.slug === slug);
-
-/** Size of a PNG in public/, or null when the file has not been added yet. */
-export function pngSize(src: string) {
-  const file = path.join(process.cwd(), "public", src);
-  if (!fs.existsSync(file)) return null;
-  const header = fs.readFileSync(file).subarray(16, 24);
-  return { width: header.readUInt32BE(0), height: header.readUInt32BE(4) };
-}
 
 export const formatDate = (date: string) =>
   new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });

@@ -1,11 +1,12 @@
 import { ArrowRight, Briefcase, CircleCheck } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Chips, Flow } from "@/components/sections/cards";
-import { Shot, Stages, StepDiagram } from "@/components/sections/case-study";
+import { Chips } from "@/components/sections/cards";
+import { Stages, StepDiagram } from "@/components/sections/case-study";
 import { PageIcon } from "@/components/sections/icons";
 import { CtaBanner, CtaButtons, Heading, PageHero, Section } from "@/components/sections/primitives";
 import { StatusBadge } from "@/components/sections/status-badge";
+import { WorkflowArt } from "@/components/sections/workflow-art";
 import { getService } from "@/data/services";
 import { getEntries, getEntry } from "@/lib/content";
 import { pageMeta } from "@/lib/metadata";
@@ -15,7 +16,7 @@ export const generateStaticParams = () => getEntries("work").map((e) => ({ slug:
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const e = getEntry("work", (await params).slug);
-  return e ? pageMeta(e.title, e.summary, `/work/${e.slug}`) : {};
+  return e ? { ...pageMeta(e.title, e.summary, `/work/${e.slug}`), twitter: { card: "summary_large_image" } } : {};
 }
 
 export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
@@ -29,7 +30,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
 
   return (
     <>
-      <PageHero icon={Briefcase} eyebrow={`${entry.category} · ${entry.industry}`} title={entry.title} text={entry.summary}>
+      <PageHero icon={Briefcase} eyebrow={[entry.category, entry.subcategory, entry.industry].filter(Boolean).join(" · ")} title={entry.title} text={entry.summary}>
         {entry.status && <StatusBadge status={entry.status} full className="mb-4" />}
         <p className="mb-6 text-sm text-muted-foreground">
           Client: {entry.client}
@@ -38,17 +39,10 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         <CtaButtons primary={{ label: "Request a Quote", href: "/request-a-quote" }} />
       </PageHero>
 
-      {entry.flow && (
-        <Section className="bg-surface">
-          <Heading eyebrow="At a glance" title="How it flows" />
-          <Flow steps={entry.flow} />
-        </Section>
-      )}
-
-      {entry.cover && (
+      {entry.visual && (
         <Section>
-          <Heading eyebrow="The workflow" title="Built in n8n" text="Screenshot of the workflow. Select it to see it full size." />
-          <Shot src={entry.cover} alt={`n8n workflow for ${entry.title}`} />
+          <Heading eyebrow="The workflow" title="How it connects" text="A simplified diagram of the n8n workflow." />
+          <WorkflowArt nodes={entry.visual} title={entry.title} className="mx-auto max-w-3xl rounded-3xl border shadow-[0_30px_100px_var(--glow-teal)]" />
         </Section>
       )}
 
@@ -74,15 +68,6 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         <Section className="bg-surface">
           <Heading eyebrow="Escalation" title="Three stages, one tone at a time" />
           <Stages stages={entry.stages} />
-        </Section>
-      )}
-
-      {entry.gallery && (
-        <Section>
-          <Heading eyebrow="In action" title={entry.galleryTitle ?? "From our test runs"} />
-          <div className="grid items-start gap-6 lg:grid-cols-2">
-            {entry.gallery.map((src, i) => <Shot key={src} src={src} alt={entry.captions?.[i] ?? entry.title} caption={entry.captions?.[i]} />)}
-          </div>
         </Section>
       )}
 

@@ -1,6 +1,5 @@
 import { PageIcon, TextIcon } from "@/components/sections/icons";
 import { ArrowRight, Check, X, Bot, Code2 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { IndustryCard, PromiseCards, ServiceCard, Timeline } from "@/components/sections/cards";
 import { FaqList } from "@/components/sections/faq";
@@ -10,13 +9,14 @@ import { Hero } from "@/components/sections/hero";
 import { CtaBanner, Eyebrow, Heading, JsonLd, Section } from "@/components/sections/primitives";
 import { AssistantButton } from "@/components/site/assistant-button";
 import { StatusBadge } from "@/components/sections/status-badge";
+import { WorkflowArt } from "@/components/sections/workflow-art";
 import { QuestionChips } from "@/components/site/question-chips";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { beforeAfter, faqs, processSteps, stats, techStack, testimonials, whyUs } from "@/data/home";
 import { industries } from "@/data/industries";
 import { categoryLabels, servicesIn, type Category } from "@/data/services";
 import { company } from "@/data/site";
-import { getEntries, pngSize } from "@/lib/content";
+import { getEntries } from "@/lib/content";
 
 const categories: Category[] = ["ai", "software"];
 
@@ -135,17 +135,11 @@ export default function Home() {
       </Section>
 
       <Section className="bg-surface">
-        <Heading eyebrow="Featured work" title="Automations we have built" text="Real workflows, built and tested by our team in n8n." />
+        <Heading eyebrow="Featured work" title="Automations we have built" text="Working builds from our team in n8n." />
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {work.map((w) => (
             <Link key={w.slug} href={`/work/${w.slug}`} className="card-hover flex flex-col overflow-hidden rounded-2xl border bg-card">
-              <div className="relative h-44 shrink-0 bg-white">
-                {w.cover && pngSize(w.cover) ? (
-                  <Image src={w.cover} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-contain p-2" />
-                ) : (
-                  <span className="grid h-full place-items-center bg-muted text-sm text-muted-foreground">Screenshot coming soon</span>
-                )}
-              </div>
+              {w.visual && <WorkflowArt nodes={w.visual} title={w.title} className="border-b" />}
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex flex-wrap gap-2">
                   <span className="w-fit rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">{w.category}</span>
@@ -158,6 +152,9 @@ export default function Home() {
             </Link>
           ))}
         </div>
+        <p className="mt-10 text-center">
+          <Link href="/work" className="inline-flex items-center gap-2 text-accent">See all our work <ArrowRight aria-hidden className="size-4" /></Link>
+        </p>
       </Section>
 
       <Section>

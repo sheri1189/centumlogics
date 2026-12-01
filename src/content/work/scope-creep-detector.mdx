@@ -1,0 +1,64 @@
+---
+title: "Scope Creep Detector: Catching \"Small Extra\" Client Requests and Turning Them Into Paid Change Orders"
+client: "Internal R&D"
+category: "AI Automation"
+subcategory: "Email AI + Project Control"
+industry: "Agencies & Freelancers"
+services: ["ai-workflow-automation", "generative-ai-integration"]
+stack: ["n8n", "Google Drive", "PDF extraction", "Google Gemini", "Google Sheets", "Gmail"]
+summary: "An n8n system that checks each client email against the signed scope, drafts change-order replies for extra work and reports out-of-scope hours every week."
+resultsTitle: "What it is built to deliver"
+results:
+  - "Extra work billed instead of absorbed"
+  - "Consistent, polite change-order replies"
+  - "A weekly view of which clients push scope the most"
+resultsNote: "A working demo build with sample data. These are estimates of what it can do, not measured results."
+date: "2026-12"
+order: 2
+modules:
+  - { key: "A", title: "Read the scope", text: "AI records what was agreed." }
+  - { key: "B", title: "Check requests", text: "Each email is compared with it." }
+  - { key: "C", title: "Draft the reply", text: "A change order with an estimate." }
+  - { key: "D", title: "Report", text: "Extra hours requested, each Friday." }
+steps:
+  - items:
+      - "The signed scope PDF is dropped into a Drive folder; AI saves deliverables, exclusions, revision rounds and the extra-work hourly rate to a projects sheet"
+      - "Every new client email is matched to its project by project code or email domain"
+      - "AI decides in scope, out of scope or unclear, quotes the scope line it used and counts revision rounds already used"
+      - "Out of scope: a polite change-order reply with hours and cost is saved as a Gmail draft and the project manager is alerted; unclear requests go to the manager"
+      - "Every Friday a report shows the out-of-scope hours requested per project that week"
+ctaTitle: "Giving away hours as \"just one small thing\"?"
+ctaLabel: "Book a free automation call"
+visual:
+  - { icon: "pdf", label: "Signed scope" }
+  - { icon: "mail", label: "Client email" }
+  - { icon: "bot", label: "Scope check" }
+  - { icon: "send", label: "Draft reply" }
+  - { icon: "chart", label: "Friday report" }
+---
+
+## The challenge
+
+Clients keep asking for "just one small thing". Each request seems tiny, so the team does it for free.
+
+By the end, a fixed-price project can have absorbed many hours that nobody billed.
+
+## What we built
+
+An n8n workflow that keeps the signed scope in view every time a client writes, and prepares the paid reply when a request falls outside it.
+
+It is for software houses, design and marketing agencies, freelancers and consultants.
+
+## Built to be safe
+
+- Replies are drafts. Nothing is sent to the client without the project manager.
+- Each decision quotes the exact scope line used.
+- Unclear requests are left for the project manager to decide.
+
+## What it saves
+
+These are estimates, not measured results.
+
+- **Billing:** extra work can be raised as a change order instead of being absorbed.
+- **Writing replies:** a polite draft with an estimate is ready to edit.
+- **Oversight:** one weekly view shows where scope is being pushed.

@@ -8,15 +8,18 @@ industry: "Finance & Small Business"
 services: ["ai-workflow-automation", "generative-ai-integration"]
 stack: ["n8n", "Google Sheets", "Gmail (drafts)", "Google Gemini API", "JavaScript"]
 summary: "An AI workflow that finds overdue invoices every morning and prepares personal reminder emails whose tone escalates from friendly to final, with a human approving every email."
-cover: "/work/invoice-chaser-workflow.png"
-gallery: ["/work/invoice-chaser-drafts.png", "/work/invoice-chaser-sheet.png"]
-captions: ["Reminders waiting as Gmail drafts (test data)", "The invoice list with reminder stages (test data)"]
 results: ["Three reminder stages: friendly at 3 days, firm at 10 days, final at 20 days", "Each stage is sent only once per invoice, so clients are never spammed", "Reminders stop automatically when an invoice is marked paid", "Every email waits as a Gmail draft for human approval before sending"]
 stages: [{"name": "Friendly", "days": 3}, {"name": "Firm", "days": 10}, {"name": "Final", "days": 20}]
 steps: [{"items": ["Every morning the invoice list is read from a Google Sheet", "Days overdue are calculated and the stage is picked", "Google Gemini writes a short, personal email in that tone", "The AI output is validated before use", "A Gmail draft waits for a person to review and send", "The sheet records the stage and date to prevent duplicates"]}]
 resultsNote: "Results are from our internal testing."
 ctaTitle: "Want an automation like this?"
 ctaLabel: "Book a free consultation"
+visual:
+  - { icon: "table", label: "Invoices" }
+  - { icon: "calendar", label: "Days overdue" }
+  - { icon: "bot", label: "AI writes" }
+  - { icon: "mail", label: "Gmail draft" }
+  - { icon: "user", label: "You send" }
 ---
 
 ## The challenge

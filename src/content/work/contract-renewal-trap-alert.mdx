@@ -1,0 +1,64 @@
+---
+title: "Contract Renewal Trap Alert: Catching Auto-Renewing Contracts Before the Cancel Window Closes"
+client: "Internal R&D"
+category: "AI Automation"
+subcategory: "Document AI + Reminders"
+industry: "SMEs, Agencies & Offices"
+services: ["ai-workflow-automation", "generative-ai-integration"]
+stack: ["n8n", "Google Drive", "PDF text extraction", "Google Gemini", "Google Sheets", "Gmail"]
+summary: "An n8n system that reads signed contract PDFs with AI, works out the real last day to cancel, tracks every renewal in one sheet and sends email reminders before the window closes."
+resultsTitle: "What it is built to deliver"
+results:
+  - "Designed so cancellation deadlines are not missed"
+  - "One place to see every renewal and what it costs"
+  - "Reviewing a new contract in minutes instead of hours"
+resultsNote: "A working demo build with sample data. These are estimates of what it can do, not measured results."
+date: "2026-12"
+order: 7
+modules:
+  - { key: "A", title: "Read the contract", text: "AI pulls the key terms out of the signed PDF." }
+  - { key: "B", title: "Find the real deadline", text: "Calculates the last day you can still cancel." }
+  - { key: "C", title: "Remind in time", text: "Emails you before the cancel window closes." }
+  - { key: "D", title: "Flag what it cannot read", text: "Asks for a manual check instead of failing silently." }
+steps:
+  - items:
+      - "A signed contract PDF is dropped into a Google Drive folder"
+      - "The text is extracted and AI reads the vendor, value, start and end dates, auto-renew clause and notice period"
+      - "The real last day to cancel is calculated and everything is saved to a contracts tracker in Google Sheets"
+      - "Reminder emails go out before the window closes, for example 30, 14 and 3 days before, with the clause quoted"
+      - "A scanned or unreadable PDF triggers an email asking for a manual check"
+ctaTitle: "Still paying for something you meant to cancel?"
+ctaLabel: "Book a free automation call"
+visual:
+  - { icon: "pdf", label: "PDF in Drive" }
+  - { icon: "bot", label: "AI reads" }
+  - { icon: "calendar", label: "Cancel date" }
+  - { icon: "table", label: "Tracker" }
+  - { icon: "alert", label: "Reminder" }
+---
+
+## The challenge
+
+Contracts and subscriptions auto-renew for another year if you do not cancel 30 to 90 days before the end date. That notice date is buried in a PDF nobody re-reads.
+
+So businesses keep paying for tools and services they wanted to drop.
+
+## What we built
+
+An n8n workflow that starts when a signed contract lands in a Google Drive folder. AI reads the terms, the workflow works out the last day to cancel and records it in a tracker, and reminders follow before that day arrives.
+
+It suits any business with vendor, software or service contracts, from small companies to agencies and offices.
+
+## Built to be safe
+
+- Cancelling stays a human decision. The system never cancels a contract on its own.
+- Each reminder quotes the clause, so you can check the wording yourself.
+- A scanned or unreadable PDF is flagged for a manual check instead of failing silently.
+
+## What it saves
+
+These are estimates, not measured results.
+
+- **Unwanted renewals:** a reminder arrives while you can still cancel, instead of after the contract has renewed.
+- **Review time:** reading a new contract for dates and notice terms can drop from hours to minutes.
+- **Searching:** every renewal date and its cost sit in one sheet instead of across folders and inboxes.

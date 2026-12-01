@@ -8,14 +8,17 @@ industry: "Agencies & Website Owners"
 services: ["ai-workflow-automation"]
 stack: ["n8n", "Google Sheets", "Gmail", "HTTP checks", "JavaScript (n8n Code nodes)"]
 summary: "An n8n workflow that checks every website we manage every hour and emails us the moment a site goes down or a page breaks, before a single lead is lost."
-cover: "/work/watchdog-workflow.png"
-gallery: ["/work/watchdog-alert-email.png", "/work/watchdog-logs.png"]
-captions: ["The alert email from a test with a deliberately broken page", "The website list: one row per site in a Google Sheet"]
 results: ["Every site is checked automatically every hour", "Problems trigger an email alert with the site, the issue and the time", "Every check is logged, giving a full uptime history", "Adding a new website takes one row in a Google Sheet, no workflow changes"]
 steps: [{"items": ["A schedule runs the workflow every hour", "The website list is read from a Google Sheet", "Each page is visited and checked for loading and key text", "Every result is written to a log sheet", "Any failure sends an email alert immediately", "Optional daily contact form test, switched on per site"]}]
 resultsNote: "Results are from our internal testing."
 ctaTitle: "Want an automation like this?"
 ctaLabel: "Book a free consultation"
+visual:
+  - { icon: "clock", label: "Every hour" }
+  - { icon: "table", label: "Site list" }
+  - { icon: "globe", label: "Page check" }
+  - { icon: "list", label: "Log" }
+  - { icon: "alert", label: "Email alert" }
 ---
 
 ## The challenge

@@ -7,13 +7,9 @@ industrySlug: "ecommerce-retail"
 services: ["ai-workflow-automation", "ai-voice-and-whatsapp-agents", "generative-ai-integration"]
 stack: ["n8n", "Google Gemini API", "WhatsApp Cloud API", "Google Sheets", "Gmail", "Webhooks", "JavaScript"]
 summary: "A 53-step n8n system that scores every cash-on-delivery order for risk, checks the address with AI, confirms risky orders with the customer on WhatsApp in Roman Urdu, follows up automatically, and reports to the owner every night."
-cover: "/work/cod-autopilot-workflow.png"
-gallery: ["/work/cod-autopilot-orders.png", "/work/cod-autopilot-alert.png", "/work/cod-autopilot-report.png"]
-captions: ["Part A in n8n: new order intake", "Part B in n8n: understanding customer replies on WhatsApp", "Parts C and D in n8n: hourly follow-up and the nightly report"]
 status: "Pilot-ready. Risk engine tested; WhatsApp module in testing."
 featured: true
 resultsTitle: "What the system does"
-galleryTitle: "Inside the workflow"
 results:
   - "Risk score from 0 to 100 for every COD order, with plain-language reasons"
   - "AI reads Pakistani addresses in English, Urdu and Roman Urdu and flags vague ones"
@@ -59,6 +55,12 @@ roadmap:
   - { title: "Checkout Rescue", text: "Friendly WhatsApp follow-up for abandoned checkouts, only for customers who opted in." }
 ctaTitle: "Run a COD store? Let's stop fake orders before they cost you."
 ctaLabel: "Book a free consultation"
+visual:
+  - { icon: "cart", label: "New order" }
+  - { icon: "pin", label: "Address check" }
+  - { icon: "gauge", label: "Risk score" }
+  - { icon: "chat", label: "WhatsApp" }
+  - { icon: "chart", label: "Daily report" }
 ---
 
 ## The challenge

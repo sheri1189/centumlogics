@@ -8,14 +8,17 @@ industry: "Professional Services"
 services: ["ai-workflow-automation", "generative-ai-integration"]
 stack: ["n8n", "Gmail", "Google Gemini API", "Google Sheets", "JavaScript"]
 summary: "An AI workflow that reads the emails you send, finds the promises you make, and reminds you every morning what is due, so no client is ever left waiting."
-cover: "/work/promise-tracker-workflow.png"
-gallery: ["/work/promise-tracker-sheet.png", "/work/promise-tracker-digest.png"]
-captions: ["Promises saved to a Google Sheet with their deadlines (test data)", "The test email the promises were found in"]
 results: ["Finds commitments like 'I'll send the proposal by Friday' in sent emails", "Turns relative dates such as 'Friday' or 'next Monday' into exact deadlines", "Ignores its own system emails to avoid loops", "A daily digest groups promises into overdue, due today and next two days"]
 steps: [{"title": "Part A: capturing promises", "items": ["Gmail trigger watches the Sent folder every five minutes", "The email is cleaned and system emails are filtered out", "Google Gemini extracts the promises the sender made, with due dates", "The output is validated and saved to a Google Sheet"]}, {"title": "Part B: daily reminders", "items": ["Every morning the open promises are read", "They are grouped by how soon they are due", "A single digest email is sent"]}]
 resultsNote: "Results are from our internal testing."
 ctaTitle: "Want an automation like this?"
 ctaLabel: "Book a free consultation"
+visual:
+  - { icon: "send", label: "Sent email" }
+  - { icon: "bot", label: "AI reads" }
+  - { icon: "calendar", label: "Deadline" }
+  - { icon: "table", label: "Tracker" }
+  - { icon: "mail", label: "Daily digest" }
 ---
 
 ## The challenge

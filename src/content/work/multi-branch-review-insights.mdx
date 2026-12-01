@@ -1,0 +1,64 @@
+---
+title: "Multi-Branch Review Insights: Turning Hundreds of Customer Reviews Into a Weekly Action List per Branch"
+client: "Internal R&D"
+category: "AI Automation"
+subcategory: "AI Analysis + Reporting"
+industry: "Multi-Location Businesses"
+services: ["ai-workflow-automation", "generative-ai-integration"]
+stack: ["n8n", "Google Sheets", "Google Gemini", "Gmail", "Scheduled workflows"]
+summary: "An n8n system that tags every customer review with AI, alerts branch managers to urgent ones and sends owners a weekly comparison with actions for each branch."
+resultsTitle: "What it is built to deliver"
+results:
+  - "Bad experiences handled within hours instead of weeks"
+  - "A ranked list of problems per branch"
+  - "Replies drafted for the manager to approve"
+resultsNote: "A working demo build with sample data. These are estimates of what it can do, not measured results."
+date: "2026-12"
+order: 5
+modules:
+  - { key: "A", title: "Collect reviews", text: "New reviews land in one sheet." }
+  - { key: "B", title: "Tag with AI", text: "Sentiment, topics, urgency and summary." }
+  - { key: "C", title: "Alert fast", text: "Urgent reviews reach the manager at once." }
+  - { key: "D", title: "Report weekly", text: "Branches compared, with actions." }
+steps:
+  - items:
+      - "New reviews are collected into a reviews sheet from forms, Google review exports or other sources"
+      - "AI tags each review with sentiment, topics (food, service, wait time, cleanliness, price), urgency and a short summary, in English, Urdu or Roman Urdu"
+      - "Very negative or urgent reviews trigger an instant email to the branch manager with a suggested reply draft"
+      - "Every week, insights are grouped per branch: top complaints, top praise and the trend against last week"
+      - "Owners get one weekly report comparing branches, with three concrete actions per branch"
+ctaTitle: "Do you know what each branch needs to fix this week?"
+ctaLabel: "Book a free automation call"
+visual:
+  - { icon: "list", label: "Reviews" }
+  - { icon: "bot", label: "AI tags" }
+  - { icon: "alert", label: "Urgent alert" }
+  - { icon: "chart", label: "Branch trends" }
+  - { icon: "mail", label: "Weekly report" }
+---
+
+## The challenge
+
+Chains get reviews across many branches. Managers read a few, miss patterns and only react when the rating has already dropped.
+
+Nobody can say which branch has a cold-food problem or a rude-staff problem this week.
+
+## What we built
+
+An n8n workflow that reads every review, not just a few, and turns them into a short weekly list for each branch.
+
+It suits restaurant chains, clinics, salons and retail stores with more than one location.
+
+## Built to be safe
+
+- Reply drafts are never posted automatically. A manager approves every reply.
+- Urgent reviews go to a person right away.
+- Reviews stay in your own sheet, so any summary can be checked against the original.
+
+## What it saves
+
+These are estimates, not measured results.
+
+- **Response time:** a bad experience can be handled within hours instead of weeks.
+- **Reading time:** managers can start from a ranked list instead of scrolling through reviews.
+- **Replying:** a draft is ready to edit and approve.

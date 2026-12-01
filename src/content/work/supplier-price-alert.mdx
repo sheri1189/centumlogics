@@ -1,0 +1,64 @@
+---
+title: "Supplier Price Alert: Spotting Ingredient Price Hikes From Invoices Before They Eat the Margin"
+client: "Internal R&D"
+category: "AI Automation"
+subcategory: "Document AI + Cost Control"
+industry: "Food & Small Manufacturing"
+services: ["ai-workflow-automation", "generative-ai-integration"]
+stack: ["n8n", "Google Drive", "PDF extraction", "Google Gemini", "Google Sheets", "Gmail"]
+summary: "An n8n system that reads supplier invoices with AI, compares every price with the last one, works out new dish costs and margins and emails the owner when a price jumps."
+resultsTitle: "What it is built to deliver"
+results:
+  - "Price increases noticed the day the invoice arrives"
+  - "A clear price history per supplier for negotiation"
+  - "Dish-level margin visibility without manual spreadsheets"
+resultsNote: "A working demo build with sample data. These are estimates of what it can do, not measured results."
+date: "2026-12"
+order: 6
+modules:
+  - { key: "A", title: "Read the invoice", text: "AI picks up every line item." }
+  - { key: "B", title: "Compare prices", text: "Each price is checked against the last one." }
+  - { key: "C", title: "Recalculate dishes", text: "New cost and margin for affected dishes." }
+  - { key: "D", title: "Alert the owner", text: "Email when a rise passes your threshold." }
+steps:
+  - items:
+      - "A supplier invoice PDF is dropped into a Google Drive folder"
+      - "AI reads every line item: ingredient, quantity, unit and unit price"
+      - "Each price is compared with the last known price in the ingredients sheet and logged to a price history"
+      - "Using the recipes sheet, the new cost and margin of each affected dish is worked out"
+      - "If a price rises above a set threshold, the owner gets an email listing the increase and the dishes it hits"
+ctaTitle: "Is your margin shrinking one invoice at a time?"
+ctaLabel: "Book a free automation call"
+visual:
+  - { icon: "pdf", label: "Invoice PDF" }
+  - { icon: "bot", label: "AI reads" }
+  - { icon: "tag", label: "Price check" }
+  - { icon: "gauge", label: "Dish margin" }
+  - { icon: "alert", label: "Owner alert" }
+---
+
+## The challenge
+
+Suppliers raise prices a little at a time. Owners pay the invoice without comparing it to last month.
+
+Recipe costs go up while menu prices stay the same, and the margin quietly disappears.
+
+## What we built
+
+An n8n workflow that turns each supplier invoice into price checks. It logs a price history and uses your recipes sheet to show which dishes are affected.
+
+It is aimed at restaurants, cafes, bakeries, cloud kitchens and small manufacturers.
+
+## Built to be safe
+
+- The system reports price changes. Negotiating with a supplier or re-pricing a dish stays your decision.
+- You set the threshold that triggers an alert.
+- Every price is logged, so you can check where an alert came from.
+
+## What it saves
+
+These are estimates, not measured results.
+
+- **Noticing increases:** a rise can be seen the day the invoice arrives instead of at month end.
+- **Negotiating:** the price history per supplier is ready when you need it.
+- **Spreadsheet work:** dish costs and margins are worked out without manual updating.

@@ -6,15 +6,9 @@
 - [ ] Team members (src/data/company.ts) - section hidden while empty
 - [x] Case study A: AI YouTube video automation
 - [x] Case studies: lead loss watchdog, promise tracker, invoice chaser
-- [ ] public/work/watchdog-logs.png shows the website list, not the log sheet. Replace with a log sheet screenshot and update the caption
-- [ ] public/work/promise-tracker-digest.png shows the test email, not the daily digest. Replace and update the caption
-- [ ] Watchdog alert screenshot contains Roman Urdu text ("page par nahi mila") - retake with English text
 - [ ] Promise tracker sheet shows each promise twice (test run processed twice) - retake or fix the workflow
 - [x] COD Store Autopilot (flagship); there are now five AI Automation case studies
-- [ ] COD screenshots: many n8n nodes show red warning triangles - configure, run and retake
-- [ ] COD gallery file names do not match their content (orders = part A, alert = part B, report = parts C and D). Add real screenshots of the orders sheet, alert email and nightly report, then update captions
 - [ ] COD: add live-store results after the pilot
-- [ ] Confirm the screenshot and wording may be public for this confidential client
 - [ ] Real testimonials (src/data/home.ts) - section hidden while empty
 - [ ] Extra stats, if any (src/data/home.ts)
 - [ ] Client logos, only with permission
@@ -42,3 +36,14 @@
 - [ ] Centum AI with a real language model (today it is a guided assistant with preset answers; needs an AI API key)
 - [ ] Generated Open Graph images, Lighthouse pass, full accessibility review
 - [ ] README
+
+- [x] contract-renewal-trap-alert: workflow, sheet, extra added
+- [ ] contract-renewal-trap-alert: the workflow also drafts a cancellation email (unsent) and reminds at 30, 14, 7, 3, 1 days - add to the page?
+
+## Automation case studies
+- [ ] Demo videos for the case studies (none yet)
+- [ ] Confirm each workflow does what its page says, especially the six written from briefs without screenshots
+- [ ] Contract alert: the n8n canvas also drafts a cancellation email and reminds at 30, 14, 7, 3, 1 days - add to the page?
+- [ ] Data request handler: US deadlines differ from GDPR's one month - have the wording reviewed
+- [ ] Connect the centumlogics.com domain: canonical links and share images point there
+- [ ] Old screenshot files are still in public/work and are publicly reachable - delete if no longer wanted

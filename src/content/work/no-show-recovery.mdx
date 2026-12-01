@@ -1,0 +1,64 @@
+---
+title: "No-Show Recovery: Refilling Missed Appointment Slots From a Waitlist Automatically"
+client: "Internal R&D"
+category: "AI Automation"
+subcategory: "Scheduling Automation"
+industry: "Clinics, Salons & Consultants"
+services: ["ai-workflow-automation"]
+stack: ["n8n", "Google Sheets", "Webhooks (one-click booking page)", "Gmail", "Scheduled workflows"]
+summary: "An n8n system that reminds customers, releases missed or cancelled slots and offers them to a waitlist with a one-click booking link."
+resultsTitle: "What it is built to deliver"
+results:
+  - "Fewer empty slots"
+  - "No manual phone calls to the waitlist"
+  - "A clear record of no-shows per customer"
+resultsNote: "A working demo build with sample data. These are estimates of what it can do, not measured results."
+date: "2026-12"
+order: 4
+modules:
+  - { key: "A", title: "Remind", text: "Customers confirm before their appointment." }
+  - { key: "B", title: "Release", text: "No-shows and cancellations free the slot." }
+  - { key: "C", title: "Refill", text: "The waitlist books with one click." }
+  - { key: "D", title: "Summarize", text: "The owner sees slots recovered each day." }
+steps:
+  - items:
+      - "Appointments, free slots and a waitlist are kept in Google Sheets"
+      - "Customers get reminders before their appointment with an easy confirm option"
+      - "When an appointment is marked as a no-show or cancelled, the slot is released"
+      - "The waitlist gets a one-click booking link; the first to click gets the slot, the page confirms it instantly and double booking is prevented"
+      - "The no-show customer gets a polite rebooking message and the owner gets a daily summary of slots recovered"
+ctaTitle: "Tired of empty chairs after a no-show?"
+ctaLabel: "Book a free automation call"
+visual:
+  - { icon: "calendar", label: "Reminder" }
+  - { icon: "user", label: "No-show" }
+  - { icon: "send", label: "Waitlist" }
+  - { icon: "globe", label: "One-click book" }
+  - { icon: "chart", label: "Daily summary" }
+---
+
+## The challenge
+
+Every no-show is an empty chair and lost revenue.
+
+Staff are too busy to call the waitlist, so the slot stays empty while other customers wait days for an appointment.
+
+## What we built
+
+An n8n workflow that handles reminders, frees missed slots and offers them to people who are waiting.
+
+It fits clinics, dentists, salons, physiotherapists and consultants.
+
+## Built to be safe
+
+- The first person to click gets the slot, so the same time cannot be booked twice.
+- No-shows receive a polite message with a way to rebook.
+- Appointments and the waitlist stay in your own sheets.
+
+## What it saves
+
+These are estimates, not measured results.
+
+- **Empty slots:** a released slot can be offered to the waitlist right away.
+- **Phone time:** staff no longer need to ring round the waitlist.
+- **Records:** no-shows per customer are visible without extra work.

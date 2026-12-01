@@ -1,0 +1,66 @@
+---
+title: "Data Request Handler: Answering Customer Privacy Requests (Access, Delete, Opt-Out) Inside the Legal Deadline"
+client: "Internal R&D"
+category: "AI Automation"
+subcategory: "Compliance Automation"
+industry: "Online Stores (UK, EU, US)"
+services: ["ai-workflow-automation", "generative-ai-integration"]
+stack: ["n8n", "Gmail", "Webhooks", "Google Gemini", "Google Sheets", "Scheduled workflows"]
+summary: "An n8n system that spots privacy requests, finds the person's data, tracks the deadline and acts only after a human approves."
+resultsTitle: "What it is built to deliver"
+results:
+  - "Designed so privacy requests are not missed"
+  - "A full audit trail per request"
+  - "Deletion done consistently across all data sheets"
+resultsNote: "A working demo build with sample data. These are estimates of what it can do, not measured results."
+date: "2026-12"
+order: 1
+modules:
+  - { key: "A", title: "Detect", text: "Privacy requests are separated from normal mail." }
+  - { key: "B", title: "Find the data", text: "Customer and order sheets are searched." }
+  - { key: "C", title: "Approve", text: "A person approves or rejects." }
+  - { key: "D", title: "Track deadlines", text: "Daily check of what is due." }
+steps:
+  - items:
+      - "Requests arrive by email or website form and AI separates real privacy requests (access, delete, correct, marketing opt-out) from normal emails"
+      - "Customer and order sheets are searched, and the request is logged with a 30-day deadline and an identity check on the sender's email"
+      - "An acknowledgement is saved as a draft, and the owner gets everything found plus Approve and Reject links, each with a unique token"
+      - "On approval: access drafts a data copy email; deletion removes personal details and anonymizes orders kept for accounting; correction and opt-out go to the owner"
+      - "A daily check emails the owner about requests due within 7 days or overdue"
+ctaTitle: "Would you spot a privacy request in time?"
+ctaLabel: "Book a free automation call"
+visual:
+  - { icon: "mail", label: "Request" }
+  - { icon: "bot", label: "AI sorts" }
+  - { icon: "search", label: "Find data" }
+  - { icon: "user", label: "You approve" }
+  - { icon: "calendar", label: "Deadlines" }
+---
+
+## The challenge
+
+Under GDPR, customers can ask for a copy of their data or ask for it to be deleted, and the business usually has one month to respond.
+
+Small teams miss these emails or do not know where all of a customer's data lives, which creates legal risk.
+
+## What we built
+
+An n8n workflow that catches the request, gathers the data and keeps the deadline in view, with a person making the decision.
+
+It is for online stores and businesses selling to customers in the UK, EU or US.
+
+## Built to be safe
+
+- Nothing is deleted or sent without a human clicking Approve.
+- Approve and Reject links each carry a unique token.
+- The sender's email is checked against the record before you decide.
+
+## What it saves
+
+These are estimates, not measured results.
+
+- **Missed requests:** each one is logged with a deadline and followed up.
+- **Searching:** the person's records are gathered for you.
+- **Audit trail:** what was asked and what was done is recorded per request.
+
+*This workflow supports compliance processes; it is not legal advice.*

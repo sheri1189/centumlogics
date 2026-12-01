@@ -58,3 +58,65 @@ Rebuild the website as a premium AI agency site. AI is the hero of the brand. So
 - Confident, clear, business-focused. Talk about outcomes (hours saved, faster replies, fewer errors), not buzzwords.
 - Short paragraphs, scannable headings, one idea per section.
 - US English.
+
+## Automation case study format
+Template page: `src/content/work/cod-store-autopilot.mdx`. Follow it for every new automation case study.
+
+### Rules for new pages
+- Same structure, components, tone and length as the COD Store Autopilot page.
+- They are working demo builds made in n8n with sample data. Say so. Never invent client names, testimonials, percentages, revenue figures or "results achieved".
+- Add an "Expected impact" or "What it saves" section: realistic estimates, clearly worded as estimates.
+- Never label capabilities "Results": set `resultsTitle: "What it is built to deliver"`.
+- Never mention API keys, the n8n instance URL or any personal email, in text, captions or screenshots.
+- Existing design tokens only. No new colors or fonts.
+
+### Files and slugs
+- Page: `src/content/work/<slug>.mdx`. The file name is the slug (kebab-case), URL `/work/<slug>`. No registration needed: route, listing, service pages, "Next" link and sitemap read the folder (`getEntries("work")` in `src/lib/content.ts`).
+- Route: `src/app/work/[slug]/page.tsx`. Listing: `src/app/work/page.tsx`. Category values: `src/data/work.ts`.
+- NO screenshots on case study pages or cards (the client found them blurry and uneven). Each case study has a `visual` list instead, drawn as one fixed 16:9 SVG diagram by `workflow-art.tsx`. Keep node labels short (about 13 characters) and use five nodes. Icon keys are listed in that file.
+- Raw screenshots the user supplies are for checking facts only; keep them out of `public/` (`private-screenshots/` is git-ignored).
+
+### Ordering
+- `featured: true` first, then `date` ("YYYY-MM", newest first), then `order` (higher first).
+- Home "Featured work" shows the first three entries with category "AI Automation". `/work` shows all, with category, industry and service filters.
+- Only COD Store Autopilot is featured. A newer page pushes the third card off the home page.
+
+### Frontmatter
+| Field | Notes |
+|---|---|
+| `title`, `summary` | Also used as page metadata and Open Graph text |
+| `client` | "Internal R&D" for demo builds |
+| `category`, `subcategory` | "AI Automation"; a more specific type (e.g. "Document AI + Reminders") goes in `subcategory` |
+| `industry`, `industrySlug` | Label; slug only if it matches a page in `src/data/industries.ts` (adds a link) |
+| `services` | Service slugs from `src/data/services.ts`; each service page then links to the case study |
+| `stack` | Tech badges |
+| `date`, `order`, `featured` | See Ordering |
+| `visual` | `[{ icon, label }]`, five workflow steps for the SVG diagram |
+| `status` | Optional. Text before the first "." is the card badge; the page shows all of it |
+| `resultsTitle`, `results`, `resultsNote` | Sidebar list and note |
+| `modules` | `{ key, title, text }` small cards above the steps |
+| `steps` | `[{ title?, items[] }]` for "Workflow at a glance" |
+| `roadmap` | `{ title, text }` "Planned" cards |
+| `stages` | `{ name, days }` (invoice chaser only) |
+| `ctaTitle`, `ctaLabel` | Closing banner; button goes to /contact |
+
+### Page order (as rendered)
+1. Hero: eyebrow "category · industry", title, summary, status badge, client and industry link, "Request a Quote"
+2-3. "How it connects": the SVG diagram from `visual`
+4. "Workflow at a glance": `modules` cards, then the numbered step diagram
+5. Escalation stages (only with `stages`)
+7. MDX body beside a sidebar (results list and note, tech stack, services used). COD body headings: "## The challenge", "## What we built", "## Built to be safe". New pages put "## Expected impact" or "## What it saves" after these
+8. "Next" case study link
+9. Roadmap (only with `roadmap`)
+10. CTA banner
+
+### Components
+- `src/components/sections/case-study.tsx`: `Shot`, `StepDiagram`, `Stages`
+- `status-badge.tsx`: `StatusBadge`. `cards.tsx`: `Chips`, `Flow`. `primitives.tsx`: `PageHero`, `Section`, `Heading`, `CtaButtons`, `CtaBanner`
+
+### Metadata and OG
+- `pageMeta(title, summary, path)` in `src/lib/metadata.ts` sets title, description, canonical and Open Graph text. `src/app/work/[slug]/opengraph-image.tsx` generates the share image (colors in `src/data/og.ts`). Case studies have no JSON-LD.
+
+### Hard-coded text to watch
+- Roadmap heading is "What's next: the full COD Store Autopilot": make it configurable before another page uses `roadmap`.
+- `Stages` prints "days overdue" and the heading "Three stages, one tone at a time": invoice-specific.
