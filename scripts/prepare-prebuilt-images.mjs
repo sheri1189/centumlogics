@@ -11,7 +11,7 @@ const S = 1.5; // boxes below are measured on 1280px previews of the 1920px capt
 const open = (input) => sharp(input, { limitInputPixels: false });
 
 // Left out on purpose: tenant and customer emails, test sign-ups, lorem ipsum, prices and profit figures.
-const skip = ["superadmin-dashboard", "superadmin-analytics", "superadmin-orders", "superadmin-support", "plans", "products-profit-calculator"];
+const skip = ["superadmin-analytics", "superadmin-orders", "superadmin-support", "plans", "products-profit-calculator"];
 
 // [left, top, right, bottom] areas to blur.
 const blurs = {
@@ -19,13 +19,14 @@ const blurs = {
   dashboard: [[336, 1481, 462, 1503]], // customer name
   analytics: [[336, 1170, 482, 1192]], // customer name
   "superadmin-products": [[1126, 28, 1252, 45]], // admin email
+  "superadmin-dashboard": [[1126, 28, 1252, 45], [232, 458, 700, 680]], // admin email, tenant names and emails
   "quiz-1": [[588, 539, 742, 554]], // support email in the footer
   "quiz-2": [[588, 654, 742, 669]],
   "quiz-3": [[588, 539, 742, 554]],
   "quiz-4": [[588, 569, 742, 584]],
 };
 // Captures with broken areas lower down are cut to this height (preview units).
-const maxHeight = { "tracking-page": 560, "superadmin-products": 800 };
+const maxHeight = { "tracking-page": 537, "superadmin-products": 800, "superadmin-dashboard": 800 };
 
 const files = (await readdir(SRC)).filter((f) => f.endsWith(".png")).sort();
 const pages = new Map();
@@ -62,8 +63,13 @@ for (const [name, file] of pages) {
   }
 
   const desktop = path.join(OUT, "desktop", `${name}.webp`);
-  const cropHeight = Math.min(height, Math.round(width * 0.625));
-  await open(source).extract({ left: 0, top: 0, width, height: cropHeight }).resize({ width: 1600 }).webp({ quality: 82 }).toFile(desktop);
+  const screenHeight = Math.round(width * 0.625);
+  // The last rows of a short capture are a white edge: drop them before continuing it.
+  const cropHeight = height < screenHeight ? height - 4 : screenHeight;
+  let screen = await open(source).extract({ left: 0, top: 0, width, height: cropHeight }).png().toBuffer();
+  // Short captures are continued downwards, so the 16:10 laptop screen never cuts off their sides.
+  if (cropHeight < screenHeight) screen = await open(screen).extend({ bottom: screenHeight - cropHeight, extendWith: "copy" }).png().toBuffer();
+  await open(screen).resize({ width: 1600 }).webp({ quality: 82 }).toFile(desktop);
   manifest[`desktop/${name}`] = await info(desktop);
 
   const resized = await open(source).resize({ width: 1440 }).png().toBuffer({ resolveWithObject: true });

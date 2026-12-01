@@ -86,7 +86,7 @@
   "desktop/quiz-1": {
     "src": "/work/prebuilt/desktop/quiz-1.webp",
     "width": 1600,
-    "height": 851
+    "height": 1000
   },
   "full/quiz-1": [
     {
@@ -98,7 +98,7 @@
   "desktop/quiz-2": {
     "src": "/work/prebuilt/desktop/quiz-2.webp",
     "width": 1600,
-    "height": 994
+    "height": 1000
   },
   "full/quiz-2": [
     {
@@ -110,7 +110,7 @@
   "desktop/quiz-3": {
     "src": "/work/prebuilt/desktop/quiz-3.webp",
     "width": 1600,
-    "height": 851
+    "height": 1000
   },
   "full/quiz-3": [
     {
@@ -122,7 +122,7 @@
   "desktop/quiz-4": {
     "src": "/work/prebuilt/desktop/quiz-4.webp",
     "width": 1600,
-    "height": 888
+    "height": 1000
   },
   "full/quiz-4": [
     {
@@ -134,7 +134,7 @@
   "desktop/stores": {
     "src": "/work/prebuilt/desktop/stores.webp",
     "width": 1600,
-    "height": 833
+    "height": 1000
   },
   "full/stores": [
     {
@@ -155,6 +155,18 @@
       "height": 1916
     }
   ],
+  "desktop/superadmin-dashboard": {
+    "src": "/work/prebuilt/desktop/superadmin-dashboard.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/superadmin-dashboard": [
+    {
+      "src": "/work/prebuilt/full/superadmin-dashboard.webp",
+      "width": 1440,
+      "height": 900
+    }
+  ],
   "desktop/superadmin-products": {
     "src": "/work/prebuilt/desktop/superadmin-products.webp",
     "width": 1600,
@@ -170,13 +182,13 @@
   "desktop/tracking-page": {
     "src": "/work/prebuilt/desktop/tracking-page.webp",
     "width": 1600,
-    "height": 700
+    "height": 1000
   },
   "full/tracking-page": [
     {
       "src": "/work/prebuilt/full/tracking-page.webp",
       "width": 1440,
-      "height": 630
+      "height": 605
     }
   ]
 }
