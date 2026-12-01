@@ -3,17 +3,24 @@ import { DeviceShowcase, type Shot } from "@/components/mockups/DeviceShowcase";
 import { LaptopFrame } from "@/components/mockups/LaptopFrame";
 import { Lightbox, type Picture } from "@/components/mockups/Lightbox";
 import { PhoneFrame } from "@/components/mockups/PhoneFrame";
-import desktop from "@/data/pdfnova-desktop.json";
-import mobile from "@/data/pdfnova-mobile.json";
+import pdfnovaDesktop from "@/data/pdfnova-desktop.json";
+import pdfnovaMobile from "@/data/pdfnova-mobile.json";
+import prebuiltDesktop from "@/data/prebuilt-desktop.json";
+import prebuiltMobile from "@/data/prebuilt-mobile.json";
 import type { Entry } from "@/lib/content";
 import { Chips, Flow } from "./cards";
 import { Heading, Section } from "./primitives";
 
 // Sizes written by the image scripts. A missing image is simply left out.
-const images = { ...desktop, ...mobile } as unknown as Record<string, Picture | Picture[]>;
+type Images = Record<string, Picture | Picture[]>;
+const sets: Record<string, Images> = {
+  pdfnova: { ...pdfnovaDesktop, ...pdfnovaMobile } as unknown as Images,
+  prebuilt: { ...prebuiltDesktop, ...prebuiltMobile } as unknown as Images,
+};
+const imagesOf = (entry: Entry) => sets[entry.imageSet ?? "pdfnova"] ?? {};
 
 /** "desktop/tools", "mobile/tools" or "desktop/menu-tools" to an image plus its full-length version. */
-function shot(key: string, alt: string): Shot | null {
+function shot(images: Images, key: string, alt: string): Shot | null {
   const image = images[key] as Picture | undefined;
   if (!image) return null;
   const full = key.startsWith("desktop/") ? (images[key.replace("desktop/", "full/")] as Picture[] | undefined) : undefined;
@@ -22,20 +29,22 @@ function shot(key: string, alt: string): Shot | null {
 
 export function ShowcaseHero({ entry }: { entry: Entry }) {
   if (!entry.showcaseHero) return null;
-  const laptop = shot(entry.showcaseHero.laptop, entry.showcaseHero.laptopAlt);
-  const phone = shot(entry.showcaseHero.phone, entry.showcaseHero.phoneAlt);
+  const images = imagesOf(entry);
+  const laptop = shot(images, entry.showcaseHero.laptop, entry.showcaseHero.laptopAlt);
+  const phone = shot(images, entry.showcaseHero.phone, entry.showcaseHero.phoneAlt);
   return laptop ? <DeviceShowcase laptop={laptop} phones={phone ? [phone] : []} priority /> : null;
 }
 
 export function ShowcaseSections({ entry }: { entry: Entry }) {
+  const images = imagesOf(entry);
   return (
     <>
       {entry.showcase?.map((group, n) => (
         <Section key={group.title} className={n % 2 ? "bg-surface" : undefined}>
           <Heading eyebrow={group.eyebrow} title={group.title} text={group.text} />
-          <ul className={group.layout === "grid" ? "grid items-end gap-6 md:grid-cols-2" : "flex flex-col items-center gap-8 md:flex-row md:items-end md:justify-center"}>
+          <ul className={group.layout === "grid" ? "grid items-end gap-6 md:grid-cols-2" : group.items.every((i) => i.type === "phone") ? "flex flex-wrap justify-center gap-8" : "flex flex-col items-center gap-8 md:flex-row md:items-end md:justify-center"}>
             {group.items.map((item) => {
-              const s = shot(item.image, item.alt);
+              const s = shot(images, item.image, item.alt);
               if (!s) return null;
               return (
                 <li key={item.image} className={item.type === "phone" ? "shrink-0" : "w-full min-w-0 flex-1"}>

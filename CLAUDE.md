@@ -25,7 +25,7 @@ Rebuild the website as a premium AI agency site. AI is the hero of the brand. So
 - Colors: extracted from https://centumlogics.com in Prompt 1 and stored as design tokens. Never hard-code colors in components; always use the tokens.
 - Look and feel (updated 2026-11-27): premium animated AI agency site, dark deep teal throughout (no white sections), orange accent; large glows are teal only. Mono eyebrow labels, large two-tone headings, orbit diagram, numbered grids.
 - Colors confirmed: teal #1E5359 (primary), orange #F29C50 (accent). Dark text on orange buttons.
-- No PHP or WordPress: neither in the build nor mentioned in site content (this also excludes Laravel and WooCommerce).
+- No PHP or WordPress in this website's build or in service copy (also WooCommerce). Exception (client brief, 2026-12-01): a case study of a product that really was built in PHP/Laravel says so (PrebuiltProfit).
 - Client preferences: no grid/box backgrounds, no long dashes (use "-"), placeholders on every form field, dotted particle artwork (the client liked the particle wave) behind dark sections, all floating buttons on the bottom right. Avoid anything that looks AI-generated.
 - All copy must be original: never reuse wording from any other website, including the old Centumlogics site.
 - Hide team, testimonials and similar sections while real data is missing; /work shows ONLY real projects the company built (never examples presented as work). Old example designs are kept in content-archive/.
@@ -67,6 +67,9 @@ Rebuild the website as a premium AI agency site. AI is the hero of the brand. So
 
 ## Web platform case study (PDFNova)
 `src/content/work/pdfnova.mdx`. Reusable frames in `src/components/mockups/` (`LaptopFrame`, `PhoneFrame`, `DeviceShowcase`, `Lightbox`). Images are generated: `node scripts/prepare-pdfnova-images.mjs` (from `private-screenshots/pdfnova`) and `node scripts/capture-pdfnova-mobile.mjs` (env `PDFNOVA_URL`).
+
+## PrebuiltProfit
+`src/content/work/prebuiltprofit.mdx`, `imageSet: "prebuilt"`. Images: `node scripts/prepare-prebuilt-images.mjs` and `capture-prebuilt-mobile.mjs` (env `PREBUILT_URL`). No earnings or income claims anywhere.
 
 ## Automation case study format
 Template page: `src/content/work/cod-store-autopilot.mdx`. Follow it for every new automation case study.

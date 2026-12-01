@@ -70,3 +70,11 @@
 - [ ] Product bug seen: /developers overflows to the right on a phone
 - [ ] Confirm the client label ("Centumlogics build")
 
+## PrebuiltProfit case study
+- [ ] Confirm PrebuiltProfit is happy to be shown BEFORE this goes live (client permission)
+- [ ] Confirm database (page says MySQL), queue driver, AI model/provider and hosting with Hasan
+- [ ] Mobile capture: home and quiz steps 1-4 captured, no failures
+- [ ] Skipped screenshots: superadmin dashboard, analytics, orders, support; plans; profit calculator (shows large profit and margin figures with no cost set)
+- [ ] Product site: the home page video says "coming soon"
+- [ ] PhonaticAgent: Laravel was left out earlier because of the no-PHP rule - add it now?
+

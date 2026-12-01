@@ -1,0 +1,182 @@
+{
+  "desktop/analytics": {
+    "src": "/work/prebuilt/desktop/analytics.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/analytics": [
+    {
+      "src": "/work/prebuilt/full/analytics.webp",
+      "width": 1440,
+      "height": 1493
+    }
+  ],
+  "desktop/automation": {
+    "src": "/work/prebuilt/desktop/automation.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/automation": [
+    {
+      "src": "/work/prebuilt/full/automation.webp",
+      "width": 1440,
+      "height": 1163
+    }
+  ],
+  "desktop/dashboard": {
+    "src": "/work/prebuilt/desktop/dashboard.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/dashboard": [
+    {
+      "src": "/work/prebuilt/full/dashboard.webp",
+      "width": 1440,
+      "height": 1784
+    }
+  ],
+  "desktop/product-research": {
+    "src": "/work/prebuilt/desktop/product-research.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/product-research": [
+    {
+      "src": "/work/prebuilt/full/product-research.webp",
+      "width": 1440,
+      "height": 2800
+    }
+  ],
+  "desktop/products": {
+    "src": "/work/prebuilt/desktop/products.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/products": [
+    {
+      "src": "/work/prebuilt/full/products.webp",
+      "width": 1440,
+      "height": 1772
+    }
+  ],
+  "desktop/products-inventory-sync": {
+    "src": "/work/prebuilt/desktop/products-inventory-sync.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/products-inventory-sync": [
+    {
+      "src": "/work/prebuilt/full/products-inventory-sync.webp",
+      "width": 1440,
+      "height": 1637
+    }
+  ],
+  "desktop/profit": {
+    "src": "/work/prebuilt/desktop/profit.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/profit": [
+    {
+      "src": "/work/prebuilt/full/profit.webp",
+      "width": 1440,
+      "height": 1056
+    }
+  ],
+  "desktop/quiz-1": {
+    "src": "/work/prebuilt/desktop/quiz-1.webp",
+    "width": 1600,
+    "height": 851
+  },
+  "full/quiz-1": [
+    {
+      "src": "/work/prebuilt/full/quiz-1.webp",
+      "width": 1440,
+      "height": 766
+    }
+  ],
+  "desktop/quiz-2": {
+    "src": "/work/prebuilt/desktop/quiz-2.webp",
+    "width": 1600,
+    "height": 994
+  },
+  "full/quiz-2": [
+    {
+      "src": "/work/prebuilt/full/quiz-2.webp",
+      "width": 1440,
+      "height": 895
+    }
+  ],
+  "desktop/quiz-3": {
+    "src": "/work/prebuilt/desktop/quiz-3.webp",
+    "width": 1600,
+    "height": 851
+  },
+  "full/quiz-3": [
+    {
+      "src": "/work/prebuilt/full/quiz-3.webp",
+      "width": 1440,
+      "height": 766
+    }
+  ],
+  "desktop/quiz-4": {
+    "src": "/work/prebuilt/desktop/quiz-4.webp",
+    "width": 1600,
+    "height": 888
+  },
+  "full/quiz-4": [
+    {
+      "src": "/work/prebuilt/full/quiz-4.webp",
+      "width": 1440,
+      "height": 800
+    }
+  ],
+  "desktop/stores": {
+    "src": "/work/prebuilt/desktop/stores.webp",
+    "width": 1600,
+    "height": 833
+  },
+  "full/stores": [
+    {
+      "src": "/work/prebuilt/full/stores.webp",
+      "width": 1440,
+      "height": 750
+    }
+  ],
+  "desktop/stores-35-seo": {
+    "src": "/work/prebuilt/desktop/stores-35-seo.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/stores-35-seo": [
+    {
+      "src": "/work/prebuilt/full/stores-35-seo.webp",
+      "width": 1440,
+      "height": 1916
+    }
+  ],
+  "desktop/superadmin-products": {
+    "src": "/work/prebuilt/desktop/superadmin-products.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/superadmin-products": [
+    {
+      "src": "/work/prebuilt/full/superadmin-products.webp",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "desktop/tracking-page": {
+    "src": "/work/prebuilt/desktop/tracking-page.webp",
+    "width": 1600,
+    "height": 700
+  },
+  "full/tracking-page": [
+    {
+      "src": "/work/prebuilt/full/tracking-page.webp",
+      "width": 1440,
+      "height": 630
+    }
+  ]
+}

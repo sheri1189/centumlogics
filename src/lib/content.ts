@@ -33,6 +33,7 @@ export type Entry = {
   screens?: { group: string; src: string; alt: string; caption: string }[];
   ctaText?: string;
   liveButton?: string;
+  imageSet?: string;
   featuresTitle?: string;
   trustTitle?: string;
   pipelineTitle?: string;
