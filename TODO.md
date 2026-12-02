@@ -79,3 +79,11 @@
 - [ ] Product site: the home page video says "coming soon"
 - [ ] PhonaticAgent: Laravel was left out earlier because of the no-PHP rule - add it now?
 
+## Knowledge Assistant case study (RAG chatbot)
+- [ ] Confirm backend framework, LLM provider, embedding model, vector database and hosting with Hasan (not on the page, do not guess)
+- [ ] Live link is https://adminassistant.reshortai.com (login page with Register). Confirm a visitor can really sign up and try it, otherwise change the hero button text
+- [ ] RAG_WIDGET_KEY: set it in `.env.local` (site key of a demo account, never commit it), then run `node scripts/capture-rag-mobile.mjs`. Mobile widget screens (closed, open, answered) are missing until then, and their gallery groups stay hidden
+- [ ] Re-capture dashboard, chat insights, leads and follow-ups with a demo account that has sample data (current screens show a new account with zero counts and an empty leads list)
+- [ ] Profile screenshots (personal email) are never processed or published; originals are only in `private-screenshots/rag_system/` and `private-screenshots/rag_system_new/`
+- [ ] Owner name "Sheharyar Ahmed" is visible in every admin screen (kept on request): confirm it is fine to show
+

@@ -1,0 +1,42 @@
+{
+  "desktop/dashboard": {
+    "src": "/work/rag_system/desktop/dashboard.webp",
+    "width": 1519,
+    "height": 723
+  },
+  "desktop/documents": {
+    "src": "/work/rag_system/desktop/documents.webp",
+    "width": 1519,
+    "height": 723
+  },
+  "desktop/playground": {
+    "src": "/work/rag_system/desktop/playground.webp",
+    "width": 1519,
+    "height": 723
+  },
+  "desktop/widget-settings": {
+    "src": "/work/rag_system/desktop/widget-settings.webp",
+    "width": 1519,
+    "height": 723
+  },
+  "desktop/widget-preview": {
+    "src": "/work/rag_system/desktop/widget-preview.webp",
+    "width": 1192,
+    "height": 864
+  },
+  "desktop/chat-insights": {
+    "src": "/work/rag_system/desktop/chat-insights.webp",
+    "width": 1519,
+    "height": 723
+  },
+  "desktop/leads": {
+    "src": "/work/rag_system/desktop/leads.webp",
+    "width": 1519,
+    "height": 723
+  },
+  "desktop/handoff-requests": {
+    "src": "/work/rag_system/desktop/handoff-requests.webp",
+    "width": 1519,
+    "height": 723
+  }
+}

@@ -3,7 +3,7 @@ import { LaptopFrame } from "./LaptopFrame";
 import { PhoneFrame } from "./PhoneFrame";
 import type { Picture } from "./Lightbox";
 
-export type Shot = { src: string; alt: string; full: Picture[] };
+export type Shot = { src: string; alt: string; full: Picture[]; /** Screen ratio such as "1519 / 723"; 16:10 when left out. */ ratio?: string; /** Serve the image as it is (no re-compression), for screenshots with small text. */ crisp?: boolean };
 
 /** Laptop with one or two phones over its lower right corner; stacked (phone first) on small screens. */
 export function DeviceShowcase({ laptop, phones, priority }: { laptop: Shot; phones: Shot[]; priority?: boolean }) {

@@ -71,6 +71,9 @@ Rebuild the website as a premium AI agency site. AI is the hero of the brand. So
 ## PrebuiltProfit
 `src/content/work/prebuiltprofit.mdx`, `imageSet: "prebuilt"`. Images: `node scripts/prepare-prebuilt-images.mjs` and `capture-prebuilt-mobile.mjs` (env `PREBUILT_URL`). No earnings or income claims anywhere.
 
+## Knowledge Assistant (RAG chatbot)
+`src/content/work/knowledge-assistant.mdx`, `imageSet: "rag"`. Images: `node scripts/prepare-rag-images.mjs` (from `private-screenshots/rag_system_new`; the profile capture is never processed; laptop screens use the image's own ratio) and `node scripts/capture-rag-mobile.mjs` (needs env `RAG_WIDGET_KEY`; demo page in `scripts/rag-widget-demo/`). Never name backend, LLM or vector database on the page until confirmed. No customer counts or accuracy claims. Without a `liveUrl`, `heroCta` sets the hero button.
+
 ## Automation case study format
 Template page: `src/content/work/cod-store-autopilot.mdx`. Follow it for every new automation case study.
 

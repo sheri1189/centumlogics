@@ -50,7 +50,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             <Button asChild size="xl" variant="outline"><Link href="/contact"><CalendarCheck aria-hidden /> {entry.ctaLabel}</Link></Button>
           </div>
         ) : (
-          <CtaButtons primary={{ label: "Request a Quote", href: "/request-a-quote" }} />
+          <CtaButtons primary={entry.heroCta ? { label: entry.heroCta, href: "/contact" } : { label: "Request a Quote", href: "/request-a-quote" }} />
         )}
       </PageHero>
       {entry.liveUrl && (

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 export type Picture = { src: string; width: number; height: number };
 
 /** Covers its parent with a button that opens the full capture (all parts) in a scrollable dialog. */
-export function Lightbox({ full, alt, label }: { full: Picture[]; alt: string; label?: boolean }) {
+export function Lightbox({ full, alt, label, crisp }: { full: Picture[]; alt: string; label?: boolean; /** Serve the files as they are, without re-compression. */ crisp?: boolean }) {
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
@@ -27,7 +27,7 @@ export function Lightbox({ full, alt, label }: { full: Picture[]; alt: string; l
           </div>
           <div tabIndex={0} className="flex-1 overflow-auto">
             {full.map((part, i) => (
-              <Image key={part.src} src={part.src} alt={i ? "" : alt} width={part.width} height={part.height} sizes="(min-width: 1440px) 1440px, 100vw" className="mx-auto h-auto" style={{ maxWidth: `min(100%, ${part.width}px)` }} />
+              <Image key={part.src} src={part.src} alt={i ? "" : alt} width={part.width} height={part.height} sizes="(min-width: 1440px) 1440px, 100vw" unoptimized={crisp} className="mx-auto h-auto" style={{ maxWidth: `min(100%, ${part.width}px)` }} />
             ))}
           </div>
         </Dialog.Content>

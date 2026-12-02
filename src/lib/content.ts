@@ -33,6 +33,8 @@ export type Entry = {
   screens?: { group: string; src: string; alt: string; caption: string }[];
   ctaText?: string;
   liveButton?: string;
+  /** Hero button label when there is no live product link (goes to /contact). */
+  heroCta?: string;
   imageSet?: string;
   featuresTitle?: string;
   trustTitle?: string;
