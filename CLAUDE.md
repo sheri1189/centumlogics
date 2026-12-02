@@ -62,6 +62,8 @@ Rebuild the website as a premium AI agency site. AI is the hero of the brand. So
 ## Product case study (PhonaticAgent)
 `src/content/work/ai-receptionist.mdx` is the flagship. It may use screenshots (client request), always inside `LaptopMockup` (`screen-gallery.tsx`); extra sections come from `product-sections.tsx`. Never publish names, emails, IPs, prices or internal finances in its screenshots; raw captures stay in `private-screenshots/`. Do not mention PHP or Laravel.
 
+Every product case study needs a device mockup in the hero: `showcaseHero` (image sets), `heroPhones` (mobile apps) or `heroScreen` (one screenshot in a laptop). All "View full screen" buttons come from `Lightbox` (or the same style in `screen-gallery.tsx`) and show the text, except on tiny hero phones.
+
 ## Mobile app case study (Dudu)
 `src/content/work/dudu-voice-expense-app.mdx`. Screenshots are always shown inside `PhoneMockup` (`phone-mockup.tsx`); sections come from `mobile-sections.tsx`. Never name the client; blur emails in screenshots.
 

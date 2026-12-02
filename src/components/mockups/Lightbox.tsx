@@ -8,13 +8,14 @@ import { Button } from "@/components/ui/button";
 export type Picture = { src: string; width: number; height: number };
 
 /** Covers its parent with a button that opens the full capture (all parts) in a scrollable dialog. */
-export function Lightbox({ full, alt, label, crisp }: { full: Picture[]; alt: string; label?: boolean; /** Serve the files as they are, without re-compression. */ crisp?: boolean }) {
+export function Lightbox({ full, alt, crisp, left }: { full: Picture[]; alt: string; /** Put the button in the lower left corner (when a phone covers the right one). */ left?: boolean; /** Serve the files as they are, without re-compression. */ crisp?: boolean }) {
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
-        <button type="button" aria-label={`View full screen: ${alt}`} className="group absolute inset-0 z-10 flex cursor-pointer items-end justify-end p-1.5">
-          <span className="flex items-center gap-1.5 rounded-lg bg-background p-1.5 text-xs font-semibold text-foreground opacity-80 shadow-lg transition group-hover:bg-accent group-hover:text-accent-foreground group-hover:opacity-100">
-            <Maximize2 aria-hidden className="size-3.5" /> {label && "View full screen"}
+        <button type="button" aria-label={`View full screen: ${alt}`} className={`group @container absolute inset-0 z-10 flex cursor-pointer items-end p-2 ${left ? "justify-start" : "justify-end"}`}>
+          {/* Same button as the PhonaticAgent gallery. On very small frames (the little hero phones) only the icon fits. */}
+          <span className="flex items-center gap-2 rounded-lg bg-background p-1.5 text-xs font-semibold text-foreground shadow-lg transition group-hover:bg-accent group-hover:text-accent-foreground @[9rem]:px-3 @[9rem]:py-1.5">
+            <Maximize2 aria-hidden className="size-3.5" /> <span className="hidden @[9rem]:inline">View full screen</span>
           </span>
         </button>
       </Dialog.Trigger>

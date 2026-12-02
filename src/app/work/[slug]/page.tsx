@@ -1,6 +1,7 @@
 import { ArrowRight, Briefcase, CalendarCheck, CircleCheck, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DeviceShowcase } from "@/components/mockups/DeviceShowcase";
 import { Chips } from "@/components/sections/cards";
 import { Stages, StepDiagram } from "@/components/sections/case-study";
 import { MobileSections, PhoneHero } from "@/components/sections/mobile-sections";
@@ -13,7 +14,7 @@ import { StatusBadge } from "@/components/sections/status-badge";
 import { WorkflowArt } from "@/components/sections/workflow-art";
 import { getService } from "@/data/services";
 import { company } from "@/data/site";
-import { getEntries, getEntry } from "@/lib/content";
+import { getEntries, getEntry, pngSize } from "@/lib/content";
 import { pageMeta } from "@/lib/metadata";
 
 export const dynamicParams = false;
@@ -35,10 +36,12 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   const entry = all[index];
   const next = all.length > 1 ? all[(index + 1) % all.length] : undefined;
   const { default: Body } = await import(`@/content/work/${slug}.mdx`);
+  const heroSize = entry.heroScreen ? pngSize(entry.heroScreen.src) : null;
+  const heroScreen = entry.heroScreen && heroSize ? { src: entry.heroScreen.src, alt: entry.heroScreen.alt, full: [{ src: entry.heroScreen.src, ...heroSize }] } : null;
 
   return (
     <>
-      <PageHero icon={Briefcase} aside={entry.heroPhones ? <PhoneHero screens={entry.heroPhones} /> : entry.showcaseHero ? <ShowcaseHero entry={entry} /> : undefined} eyebrow={[entry.category, entry.subcategory, entry.industry].filter(Boolean).join(" · ")} title={entry.title} text={entry.summary}>
+      <PageHero icon={Briefcase} aside={entry.heroPhones ? <PhoneHero screens={entry.heroPhones} /> : entry.showcaseHero ? <ShowcaseHero entry={entry} /> : heroScreen ? <DeviceShowcase laptop={heroScreen} phones={[]} priority /> : undefined} eyebrow={[entry.category, entry.subcategory, entry.industry].filter(Boolean).join(" · ")} title={entry.title} text={entry.summary}>
         {entry.status && <StatusBadge status={entry.status} full className="mb-4" />}
         <p className="mb-6 text-sm text-muted-foreground">
           Client: {entry.client}

@@ -35,6 +35,8 @@ export type Entry = {
   liveButton?: string;
   /** Hero button label when there is no live product link (goes to /contact). */
   heroCta?: string;
+  /** One screenshot shown in a laptop in the hero (for products without a showcaseHero). */
+  heroScreen?: { src: string; alt: string };
   imageSet?: string;
   featuresTitle?: string;
   trustTitle?: string;

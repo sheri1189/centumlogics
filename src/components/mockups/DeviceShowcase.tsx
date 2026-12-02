@@ -9,8 +9,8 @@ export type Shot = { src: string; alt: string; full: Picture[]; /** Screen ratio
 export function DeviceShowcase({ laptop, phones, priority }: { laptop: Shot; phones: Shot[]; priority?: boolean }) {
   return (
     <div className="relative flex w-full flex-col items-center gap-6 md:block md:pb-10">
-      <div className="order-2 w-full md:pr-10">
-        <LaptopFrame {...laptop} priority={priority} sizes="(min-width: 1024px) 24rem, 80vw" />
+      <div className={cn("order-2 w-full", phones.length > 0 && "md:pr-10")}>
+        <LaptopFrame {...laptop} buttonLeft={phones.length > 0} priority={priority} sizes="(min-width: 1024px) 24rem, 80vw" />
       </div>
       <div className="order-1 flex justify-center gap-3 md:absolute md:bottom-0 md:right-0 md:z-20">
         {phones.slice(0, 2).map((p, i) => (
