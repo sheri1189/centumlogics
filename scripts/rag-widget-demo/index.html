@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Northwind Dental (fictional demo page)</title>
+  <style>
+    :root { --ink: #16313a; --soft: #5b7078; --line: #dbe5e8; --brand: #1f7a8c; --bg: #f6fafb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: #fff; border-bottom: 1px solid var(--line); }
+    .logo { font-weight: 700; font-size: 18px; letter-spacing: 0.2px; }
+    .logo span { color: var(--brand); }
+    nav { display: flex; gap: 14px; font-size: 14px; color: var(--soft); }
+    .hero { padding: 34px 18px 26px; }
+    .hero h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.15; }
+    .hero p { margin: 0 0 18px; color: var(--soft); font-size: 16px; }
+    .cta { display: inline-block; padding: 12px 18px; border-radius: 10px; background: var(--brand); color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; }
+    .cards { display: grid; gap: 12px; padding: 0 18px 24px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .card h2 { margin: 0 0 6px; font-size: 17px; }
+    .card p { margin: 0; color: var(--soft); font-size: 14px; }
+    footer { padding: 18px; font-size: 12px; color: var(--soft); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Northwind <span>Dental</span></div>
+    <nav><span>Services</span><span>Visit</span></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Gentle dental care for the whole family</h1>
+      <p>Check-ups, cleanings and whitening in a calm, modern clinic. Same-week appointments for most patients.</p>
+      <a class="cta" href="#book">Book a visit</a>
+    </section>
+    <section class="cards" id="book">
+      <article class="card"><h2>Check-ups and cleaning</h2><p>A full exam, a polish and clear advice on what to do next.</p></article>
+      <article class="card"><h2>Whitening</h2><p>Professional whitening in one visit, with gentle options for sensitive teeth.</p></article>
+      <article class="card"><h2>Children's dentistry</h2><p>Short, friendly appointments that help kids feel at ease.</p></article>
+    </section>
+  </main>
+  <footer>Northwind Dental is a fictional business used to demonstrate the chat widget.</footer>
+
+  <!-- The key is filled in by scripts/capture-rag-mobile.mjs from RAG_WIDGET_KEY. Never put a real key in this file. -->
+  <script src="https://chatbot-widget.reshortai.com/widget.js" data-key="__RAG_WIDGET_KEY__"></script>
+</body>
+</html>

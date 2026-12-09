@@ -1,0 +1,64 @@
+---
+title: "Voice Note to Report: Field Staff Speak for 30 Seconds, Managers Get a Structured Report"
+client: "Internal R&D"
+category: "AI Automation"
+subcategory: "Voice AI + Reporting"
+industry: "Field & Service Teams"
+services: ["ai-workflow-automation", "generative-ai-integration"]
+stack: ["n8n", "Google Drive", "Google Gemini audio understanding", "Google Sheets", "Gmail"]
+summary: "An n8n system that turns a short voice note into a structured field report, flags urgent issues and sends managers a daily digest."
+resultsTitle: "What it is built to deliver"
+results:
+  - "Reports filed within minutes of a visit"
+  - "One consistent structure across the whole team"
+  - "No more chasing staff for updates"
+resultsNote: "A working demo build with sample data. These are estimates of what it can do, not measured results."
+date: "2026-12"
+order: 3
+modules:
+  - { key: "A", title: "Speak", text: "Staff record a short voice note." }
+  - { key: "B", title: "Structure", text: "AI turns audio into a report." }
+  - { key: "C", title: "Flag urgent", text: "Managers hear about problems at once." }
+  - { key: "D", title: "Digest", text: "All visits and follow-ups, daily." }
+steps:
+  - items:
+      - "A staff member records a short voice note in English, Urdu or Roman Urdu and uploads it"
+      - "AI listens to the audio directly and builds a report: site or client, work done, problems, materials used, next steps and follow-up date"
+      - "The staff member is identified from the staff sheet and the report is saved to a field reports sheet"
+      - "Urgent issues such as safety, an angry client or stock needed trigger an instant email to the manager"
+      - "Managers get a daily digest of all visits and open follow-ups"
+ctaTitle: "Still chasing your team for site reports?"
+ctaLabel: "Book a free automation call"
+visual:
+  - { icon: "mic", label: "Voice note" }
+  - { icon: "bot", label: "AI listens" }
+  - { icon: "table", label: "Report sheet" }
+  - { icon: "alert", label: "Urgent alert" }
+  - { icon: "mail", label: "Daily digest" }
+---
+
+## The challenge
+
+Field staff hate typing reports, so reports come late, short or not at all.
+
+Managers chase people on calls and still do not know what happened at each site visit.
+
+## What we built
+
+An n8n workflow where talking replaces typing. Each voice note becomes the same structured report.
+
+It is for field sales, maintenance and repair teams, construction sites, and delivery and service teams.
+
+## Built to be safe
+
+- Urgent issues reach a manager immediately instead of waiting for the digest.
+- Each report is linked to a staff member from your staff sheet.
+- Reports are saved to your own sheet, where they can be checked and corrected.
+
+## What it saves
+
+These are estimates, not measured results.
+
+- **Filing time:** a report can be filed within minutes of a visit.
+- **Consistency:** every report carries the same fields.
+- **Chasing:** open follow-ups are listed each day.

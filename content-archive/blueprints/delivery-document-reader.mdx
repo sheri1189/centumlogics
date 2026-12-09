@@ -1,0 +1,29 @@
+---
+title: "Proof-of-delivery paperwork that enters itself"
+industry: "logistics"
+services: ["ai-workflow-automation", "ai-agents"]
+stack: ["Python", "FastAPI", "PostgreSQL"]
+summary: "Photos of delivery documents become checked records, and only doubtful ones reach a person."
+measures: ["Minutes of typing per document", "Records needing correction", "Time from delivery to invoice"]
+date: "2026-11-15"
+---
+
+## The situation
+
+Drivers send photos of signed documents and office staff retype them later. Invoicing waits, and mismatches surface weeks afterwards.
+
+## What we would build
+
+- Documents received from a driver app or message
+- Key fields read and compared with the shipment
+- Clear records saved automatically
+- Unclear or mismatched ones queued for review
+- Customer and accounts notified
+
+## Where people stay in control
+
+Low-confidence readings are never saved silently. A reviewer sees the image next to the extracted values.
+
+## How we would roll it out
+
+Test on a batch of past documents first, then run with full review before letting clean records pass through.

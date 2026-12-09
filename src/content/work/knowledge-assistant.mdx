@@ -1,0 +1,131 @@
+---
+title: "Knowledge Assistant: A RAG-Powered AI Chatbot That Answers Only From Your Own Documents"
+seoTitle: "Knowledge Assistant: RAG AI Chatbot Case Study"
+seoDescription: "Custom AI chatbot development: a RAG chatbot trained on your own documents. Upload files or a website, brand it, embed it with one script tag."
+client: "Our own product"
+category: "AI Solutions"
+subcategory: "Custom SaaS + RAG AI Chatbot"
+industry: "Customer Support (any industry)"
+services: ["ai-chatbots", "rag-knowledge-assistants", "saas-development", "generative-ai-integration", "custom-software-development", "ui-ux-and-graphic-design"]
+# TODO: confirm backend framework, LLM provider, embedding model, vector database and hosting with Hasan. Do not guess them on the page.
+stack: ["RAG pipeline (document parsing, chunking, embeddings, vector search)", "LLM", "Web crawler", "Embeddable JavaScript widget", "Admin web app"]
+summary: "A self-serve chatbot platform we designed and built: upload documents or a website, test the assistant, brand it, and add it to any site with one script tag. Answers come only from your content."
+featured: true
+date: "2026-12"
+order: 96
+imageSet: "rag"
+liveUrl: "https://adminassistant.reshortai.com"
+liveName: "Knowledge Assistant"
+liveButton: "Try Knowledge Assistant"
+ogImage: "/work/rag_system/og.png"
+laptopThumb: "/work/rag_system/desktop/playground.webp"
+showcaseHero: { laptop: "desktop/widget-settings", laptopAlt: "Knowledge Assistant widget settings with the embed code, branding options and a live preview", phone: "mobile/widget-answer", phoneAlt: "The Knowledge Assistant chat widget answering a visitor's question on a phone" }
+role: "Product design, UX/UI, RAG pipeline and prompt design, backend and admin app, embeddable widget, analytics."
+resultsTitle: "What it delivers"
+results:
+  - "Fewer repeated support questions"
+  - "Answers grounded in your own content"
+  - "Leads captured from every chat"
+  - "Clear gaps to fill in your documents"
+resultsNote: "These are design goals for the product, not measured results."
+pipelineTitle: "How an answer is made"
+pipeline:
+  - { title: "Upload files or a website", text: "PDF, DOCX, CSV, XLSX or a site URL." }
+  - { title: "Index the content", text: "It is split into chunks, embedded and stored in a vector index." }
+  - { title: "A visitor asks", text: "The question is typed or tapped in the chat widget." }
+  - { title: "Retrieve and answer", text: "The best-matching chunks are found and the LLM writes an answer grounded in them, in the brand's tone." }
+  - { title: "Or say so", text: "If nothing relevant is found, the bot says so, logs the question as unanswered and offers a human follow-up." }
+featuresTitle: "What the platform does"
+features:
+  - { title: "Knowledge sources", text: "Upload PDF, DOCX, CSV and XLSX files (up to 10 MB each) or add a website URL. The crawler follows links on that site, up to 30 pages, and each document shows its indexing status." }
+  - { title: "Grounded answers", text: "Responses come only from the uploaded documents (RAG), not from the open internet." }
+  - { title: "Playground", text: "Test exactly what visitors will see, with suggested questions." }
+  - { title: "One-line embed", text: "Copy a script tag and paste it before </body>. The dashboard shows the widget status." }
+  - { title: "Branding and personality", text: "Brand color, bot or company name, logo, a welcome message with {name} personalization, up to four suggested questions, tone presets such as professional (formal, no slang or emojis), custom instructions up to 800 characters and a live preview." }
+  - { title: "Lead capture", text: "An optional pre-chat form asks for name and email. The leads list has search and CSV export." }
+  - { title: "Human handoff", text: "When the bot cannot answer, visitors can ask for a follow-up. The queue tracks New, Contacted and Resolved." }
+  - { title: "Chat insights", text: "Total conversations, answers marked helpful or not helpful, and an unanswered questions list showing how often each was asked, so the owner knows which content to add." }
+  - { title: "Guided onboarding", text: "Upload a document, test it in the playground, copy the embed code. Progress is tracked on the dashboard." }
+trustTitle: "Trust and control"
+trust:
+  - { title: "No answers outside your content", text: "Unanswered questions are surfaced to the owner, not hidden." }
+  - { title: "Visitors can rate answers", text: "Owners see how many were helpful and how many were not." }
+  - { title: "People stay in the loop", text: "Human handoff lets a real person follow up when the bot cannot answer." }
+  - { title: "Your data, your call", text: "Account owners can delete their account and data from the profile page." }
+showcase:
+  - eyebrow: "Test it"
+    title: "Ask it anything before visitors do"
+    text: "The playground shows exactly what a visitor will see, so answers can be checked against your own documents first."
+    layout: "row"
+    items:
+      - { type: "laptop", image: "desktop/playground", alt: "Playground chat with suggested questions and a field to ask about your documents", caption: "The playground, with suggested questions" }
+      - { type: "phone", image: "mobile/widget-answer", alt: "The chat widget on a phone after answering a question", caption: "The widget answering on a phone" }
+  - eyebrow: "Make it yours"
+    title: "Brand it and set the tone"
+    layout: "row"
+    items:
+      - { type: "laptop", image: "desktop/widget-settings", alt: "Widget settings with embed code, brand color, welcome message, tone and handoff options", caption: "Widget settings: embed code, branding and live preview" }
+      - { type: "menu", image: "desktop/widget-preview", alt: "Live preview of the chat widget on a sample page with a greeting bubble", caption: "Live preview of what visitors will see" }
+  - eyebrow: "On your website"
+    title: "One script tag, a chat bubble on every page"
+    layout: "row"
+    items:
+      - { type: "phone", image: "mobile/widget-closed", alt: "A website on a phone with the chat bubble closed", caption: "The closed chat bubble" }
+      - { type: "phone", image: "mobile/widget-open", alt: "The chat widget opened on a phone with a greeting and suggested question", caption: "The widget opened" }
+  - eyebrow: "Knowledge sources"
+    title: "Upload files or add a website"
+    layout: "row"
+    items:
+      - { type: "laptop", image: "desktop/documents", alt: "Documents page with a file upload area and an add-from-a-website field", caption: "Upload files or index a website" }
+  - eyebrow: "Get started"
+    title: "A dashboard that walks you through it"
+    layout: "row"
+    items:
+      - { type: "laptop", image: "desktop/dashboard", alt: "Owner's dashboard with a get started banner, document counts, widget status and a three step checklist", caption: "The owner's dashboard" }
+  - eyebrow: "Learn from every chat"
+    title: "See what visitors asked and what it could not answer"
+    layout: "row"
+    items:
+      - { type: "laptop", image: "desktop/chat-insights", alt: "Chat insights with conversation and feedback counts and a list of unanswered questions", caption: "The owner's chat insights" }
+  - eyebrow: "Leads and handoff"
+    title: "Capture leads, hand over to a human"
+    layout: "grid"
+    items:
+      - { type: "laptop", image: "desktop/leads", alt: "Leads list with search and CSV export", caption: "Leads from the pre-chat form" }
+      - { type: "laptop", image: "desktop/handoff-requests", alt: "Follow-up requests with New, Contacted and Resolved statuses", caption: "Follow-up requests from visitors" }
+architecture:
+  flow: ["Documents or website", "Chunks and vector index", "Retrieve best matches", "LLM answers from them", "Answer or human follow-up"]
+  parts:
+    - { title: "Knowledge pipeline", text: "Parses files, crawls sites, splits content into chunks, embeds them and stores them for search." }
+    - { title: "Grounded answering", text: "Retrieval first, then an LLM answer written from what was found, in the brand's tone." }
+    - { title: "Embeddable widget", text: "A small JavaScript widget that works on any website with one script tag." }
+    - { title: "Admin web app", text: "Documents, playground, branding, chat insights, leads and follow-ups for the business owner." }
+highlights:
+  - "Grounded answers"
+  - "Fewer repeated questions"
+  - "Leads from every chat"
+  - "Gaps you can see"
+ctaTitle: "Want an AI chatbot trained on your own documents?"
+ctaText: "We build RAG chatbots and AI knowledge bases for websites. Tell us what your visitors keep asking."
+ctaLabel: "Book a free call"
+---
+
+## The challenge
+
+Generic chatbots make things up, and support teams answer the same questions every day.
+
+Businesses want a bot that knows their own policies, prices and documents, says "I don't know" instead of guessing, and hands over to a person when needed.
+
+## What we built
+
+A self-serve platform. Upload documents or a website, test the assistant in a playground, brand it, and paste one script tag to put it on any website.
+
+Answers come only from the uploaded content. The owner sees what visitors asked, what the bot could not answer, and who wants a human follow-up.
+
+It is made for businesses that want an AI chatbot for their website trained on their own documents: clinics, agencies, e-commerce stores, SaaS support teams, schools and real estate.
+
+## What this shows
+
+A RAG chatbot is more than a chat window. It needs a content pipeline, careful prompting so it stays inside your documents, a widget that is easy to embed, and tools for the owner to see where the knowledge base falls short. We take on custom AI chatbot development and AI knowledge base projects of this kind.
+
+*The admin screens show a new account with no sample data yet. Nothing on this page is a customer result.*

@@ -1,0 +1,53 @@
+---
+client: "Internal R&D"
+category: "AI Automation"
+date: "2026-11"
+order: 1
+title: "Smart Invoice Chaser: AI Payment Reminders That Escalate Politely"
+industry: "Finance & Small Business"
+services: ["ai-workflow-automation", "generative-ai-integration"]
+stack: ["n8n", "Google Sheets", "Gmail (drafts)", "Google Gemini API", "JavaScript"]
+summary: "An AI workflow that finds overdue invoices every morning and prepares personal reminder emails whose tone escalates from friendly to final, with a human approving every email."
+results: ["Three reminder stages: friendly at 3 days, firm at 10 days, final at 20 days", "Each stage is sent only once per invoice, so clients are never spammed", "Reminders stop automatically when an invoice is marked paid", "Every email waits as a Gmail draft for human approval before sending"]
+stages: [{"name": "Friendly", "days": 3}, {"name": "Firm", "days": 10}, {"name": "Final", "days": 20}]
+steps: [{"items": ["Every morning the invoice list is read from a Google Sheet", "Days overdue are calculated and the stage is picked", "Google Gemini writes a short, personal email in that tone", "The AI output is validated before use", "A Gmail draft waits for a person to review and send", "The sheet records the stage and date to prevent duplicates"]}]
+resultsNote: "Results are from our internal testing."
+ctaTitle: "Want an automation like this?"
+ctaLabel: "Book a free consultation"
+visual:
+  - { icon: "table", label: "Invoices" }
+  - { icon: "calendar", label: "Days overdue" }
+  - { icon: "bot", label: "AI writes" }
+  - { icon: "mail", label: "Gmail draft" }
+  - { icon: "user", label: "You send" }
+---
+
+## The challenge
+
+Chasing late payments is awkward and easy to put off. Small businesses either forget to follow up, or send the same generic reminder again and again. Both cost money and damage client relationships.
+
+## What we built
+
+### 1. A morning check
+
+Every morning the workflow reads the invoice list from a Google Sheet.
+
+### 2. The right stage
+
+For each unpaid invoice it calculates how many days it is overdue. A reminder is only created when an invoice reaches a new stage.
+
+### 3. A personal email
+
+Google Gemini writes a short email in the right tone for that stage. It always includes the invoice number, amount, due date and days overdue, and never invents bank details, links or threats.
+
+### 4. Validation
+
+The AI output is checked before it is used.
+
+### 5. Human approval
+
+The email is created as a Gmail draft addressed to the client, so a person reviews it and presses send.
+
+### 6. No duplicates
+
+The sheet is updated with the reminder stage and date.

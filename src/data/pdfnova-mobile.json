@@ -1,0 +1,47 @@
+{
+  "mobile/home": {
+    "src": "/work/pdfnova/mobile/home.webp",
+    "width": 1170,
+    "height": 2532
+  },
+  "mobile/home-2": {
+    "src": "/work/pdfnova/mobile/home-2.webp",
+    "width": 1170,
+    "height": 2532
+  },
+  "mobile/tools": {
+    "src": "/work/pdfnova/mobile/tools.webp",
+    "width": 1170,
+    "height": 2532
+  },
+  "mobile/tools-2": {
+    "src": "/work/pdfnova/mobile/tools-2.webp",
+    "width": 1170,
+    "height": 2532
+  },
+  "mobile/workflows": {
+    "src": "/work/pdfnova/mobile/workflows.webp",
+    "width": 1170,
+    "height": 2532
+  },
+  "mobile/features": {
+    "src": "/work/pdfnova/mobile/features.webp",
+    "width": 1170,
+    "height": 2532
+  },
+  "mobile/developers": {
+    "src": "/work/pdfnova/mobile/developers.webp",
+    "width": 1170,
+    "height": 2532
+  },
+  "mobile/solutions-students": {
+    "src": "/work/pdfnova/mobile/solutions-students.webp",
+    "width": 1170,
+    "height": 2532
+  },
+  "mobile/solutions-freelancers": {
+    "src": "/work/pdfnova/mobile/solutions-freelancers.webp",
+    "width": 1170,
+    "height": 2532
+  }
+}

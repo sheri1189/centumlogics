@@ -1,0 +1,32 @@
+{
+  "mobile/home": {
+    "src": "/work/prebuilt/mobile/home.webp",
+    "width": 1170,
+    "height": 2532
+  },
+  "mobile/home-2": {
+    "src": "/work/prebuilt/mobile/home-2.webp",
+    "width": 1170,
+    "height": 2532
+  },
+  "mobile/quiz-1": {
+    "src": "/work/prebuilt/mobile/quiz-1.webp",
+    "width": 1170,
+    "height": 2532
+  },
+  "mobile/quiz-2": {
+    "src": "/work/prebuilt/mobile/quiz-2.webp",
+    "width": 1170,
+    "height": 2532
+  },
+  "mobile/quiz-3": {
+    "src": "/work/prebuilt/mobile/quiz-3.webp",
+    "width": 1170,
+    "height": 2532
+  },
+  "mobile/quiz-4": {
+    "src": "/work/prebuilt/mobile/quiz-4.webp",
+    "width": 1170,
+    "height": 2532
+  }
+}

@@ -1,0 +1,84 @@
+---
+title: "AI YouTube Video Automation: From One Topic to a Published Video"
+client: "Confidential client (YouTube channel)"
+category: "AI Automation"
+industry: "Media & Content"
+services: ["ai-workflow-automation", "generative-ai-integration"]
+stack: ["n8n", "Google Gemini", "Pixabay", "Shotstack", "YouTube"]
+summary: "An n8n pipeline that turns a single topic into a scripted, edited, captioned video and uploads it to YouTube, with no manual editing."
+results:
+  - "One API request starts the whole pipeline"
+  - "Script, clips, captions, render and YouTube upload fully automated"
+  - "A finished video in about 2 to 4 minutes in our tests"
+  - "Built-in failure handling and render status monitoring"
+date: "2026-11"
+visual:
+  - { icon: "idea", label: "One topic" }
+  - { icon: "bot", label: "AI script" }
+  - { icon: "film", label: "Stock clips" }
+  - { icon: "render", label: "Render" }
+  - { icon: "play", label: "YouTube" }
+---
+
+## The challenge
+
+Making a short educational video by hand means writing a script, finding footage that matches it, editing, adding captions and uploading. That takes hours for every single video.
+
+The client wanted a repeatable system that produces consistent videos for their channel.
+
+## What was slowing things down
+
+- **Writing:** every video started from a blank page.
+- **Searching:** matching footage had to be found scene by scene.
+- **Editing:** clips, captions, transitions and audio were assembled by hand.
+- **Publishing:** upload details were typed in again for each video.
+- **Consistency:** quality depended on how much time was available that day.
+
+## What we built
+
+An automation workflow in n8n that takes a video topic and handles the rest.
+
+### 1. Receive the topic
+
+A webhook accepts one topic. That single request starts the whole pipeline.
+
+### 2. Write the script
+
+Google Gemini returns a structured script: title, description, tags, sources and 10 scenes, each with a caption and a stock footage search term. Strict content rules are built into the prompt.
+
+### 3. Check the AI output
+
+A validation step inspects the response and stops bad output before it goes any further.
+
+### 4. Find footage for each scene
+
+Each scene searches Pixabay for matching royalty-free stock footage and picks the best resolution.
+
+### 5. Build the timeline
+
+Clips, captions, transitions and background audio are arranged automatically.
+
+### 6. Render the video
+
+Shotstack renders the final MP4 in the cloud.
+
+### 7. Watch the render
+
+The workflow checks the render status in a loop, with a retry limit and a clean error path if rendering fails.
+
+### 8. Publish
+
+The finished video is downloaded and uploaded to YouTube.
+
+## What this solves
+
+| Before | With the workflow |
+| --- | --- |
+| Hours of manual work per video | One request starts everything |
+| Footage searched by hand | Footage matched to each scene automatically |
+| Captions and edits done one by one | Timeline and captions generated |
+| Failures noticed late | Render status monitored, errors stop cleanly |
+
+## Where the same approach helps
+
+The pattern is not limited to video. When a job is a chain of repeatable steps across different tools, an automation can take the input, do each step, check the result and deliver it. If that sounds like one of your processes, tell us about it.

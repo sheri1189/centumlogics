@@ -1,0 +1,56 @@
+---
+client: "Internal R&D"
+category: "AI Automation"
+date: "2026-11"
+order: 3
+title: "Silent Lead Loss Watchdog: 24/7 Website Monitoring with Instant Alerts"
+industry: "Agencies & Website Owners"
+services: ["ai-workflow-automation"]
+stack: ["n8n", "Google Sheets", "Gmail", "HTTP checks", "JavaScript (n8n Code nodes)"]
+summary: "An n8n workflow that checks every website we manage every hour and emails us the moment a site goes down or a page breaks, before a single lead is lost."
+results: ["Every site is checked automatically every hour", "Problems trigger an email alert with the site, the issue and the time", "Every check is logged, giving a full uptime history", "Adding a new website takes one row in a Google Sheet, no workflow changes"]
+steps: [{"items": ["A schedule runs the workflow every hour", "The website list is read from a Google Sheet", "Each page is visited and checked for loading and key text", "Every result is written to a log sheet", "Any failure sends an email alert immediately", "Optional daily contact form test, switched on per site"]}]
+resultsNote: "Results are from our internal testing."
+ctaTitle: "Want an automation like this?"
+ctaLabel: "Book a free consultation"
+visual:
+  - { icon: "clock", label: "Every hour" }
+  - { icon: "table", label: "Site list" }
+  - { icon: "globe", label: "Page check" }
+  - { icon: "list", label: "Log" }
+  - { icon: "alert", label: "Email alert" }
+---
+
+## The challenge
+
+When a website goes down or a page breaks, nobody is told. Visitors simply leave, and the business only finds out hours or days later, after leads have already been lost. We call this silent lead loss.
+
+## What we built
+
+### 1. An hourly schedule
+
+The workflow runs every hour without anyone starting it.
+
+### 2. A website list anyone can edit
+
+The sites are read from a Google Sheet, so the team can add or pause a site without touching the workflow.
+
+### 3. Two checks per site
+
+Does the page load correctly, and does it still contain a key piece of text that should always be there, such as the company name? The second check catches broken or hijacked pages that still "load".
+
+### 4. A log of every check
+
+Every result is written to a log sheet.
+
+### 5. Instant alerts
+
+If anything fails, an email is sent immediately with the site, the problem and the time.
+
+### 6. An optional contact form test
+
+A daily test can be switched on per site. It submits a clearly marked test message and checks for the success response.
+
+## One failure never stops the rest
+
+If one site is broken, it is reported while the others are still checked.

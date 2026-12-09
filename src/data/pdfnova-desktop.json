@@ -1,0 +1,185 @@
+{
+  "desktop/home": {
+    "src": "/work/pdfnova/desktop/home.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/home": [
+    {
+      "src": "/work/pdfnova/full/home-part-1.webp",
+      "width": 1440,
+      "height": 5318
+    },
+    {
+      "src": "/work/pdfnova/full/home-part-2.webp",
+      "width": 1440,
+      "height": 5318
+    }
+  ],
+  "desktop/about": {
+    "src": "/work/pdfnova/desktop/about.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/about": [
+    {
+      "src": "/work/pdfnova/full/about.webp",
+      "width": 1440,
+      "height": 2537
+    }
+  ],
+  "desktop/blog": {
+    "src": "/work/pdfnova/desktop/blog.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/blog": [
+    {
+      "src": "/work/pdfnova/full/blog.webp",
+      "width": 1440,
+      "height": 1755
+    }
+  ],
+  "desktop/compare": {
+    "src": "/work/pdfnova/desktop/compare.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/compare": [
+    {
+      "src": "/work/pdfnova/full/compare.webp",
+      "width": 1440,
+      "height": 2202
+    }
+  ],
+  "desktop/dashboard": {
+    "src": "/work/pdfnova/desktop/dashboard.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/dashboard": [
+    {
+      "src": "/work/pdfnova/full/dashboard.webp",
+      "width": 1440,
+      "height": 2371
+    }
+  ],
+  "desktop/developers": {
+    "src": "/work/pdfnova/desktop/developers.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/developers": [
+    {
+      "src": "/work/pdfnova/full/developers.webp",
+      "width": 1440,
+      "height": 2732
+    }
+  ],
+  "desktop/developers-api": {
+    "src": "/work/pdfnova/desktop/developers-api.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/developers-api": [
+    {
+      "src": "/work/pdfnova/full/developers-api.webp",
+      "width": 1440,
+      "height": 6965
+    }
+  ],
+  "desktop/features": {
+    "src": "/work/pdfnova/desktop/features.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/features": [
+    {
+      "src": "/work/pdfnova/full/features.webp",
+      "width": 1440,
+      "height": 2311
+    }
+  ],
+  "desktop/solutions-education": {
+    "src": "/work/pdfnova/desktop/solutions-education.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/solutions-education": [
+    {
+      "src": "/work/pdfnova/full/solutions-education.webp",
+      "width": 1440,
+      "height": 2980
+    }
+  ],
+  "desktop/solutions-finance-accounting": {
+    "src": "/work/pdfnova/desktop/solutions-finance-accounting.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/solutions-finance-accounting": [
+    {
+      "src": "/work/pdfnova/full/solutions-finance-accounting.webp",
+      "width": 1440,
+      "height": 3039
+    }
+  ],
+  "desktop/solutions-freelancers": {
+    "src": "/work/pdfnova/desktop/solutions-freelancers.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/solutions-freelancers": [
+    {
+      "src": "/work/pdfnova/full/solutions-freelancers.webp",
+      "width": 1440,
+      "height": 3040
+    }
+  ],
+  "desktop/solutions-students": {
+    "src": "/work/pdfnova/desktop/solutions-students.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/solutions-students": [
+    {
+      "src": "/work/pdfnova/full/solutions-students.webp",
+      "width": 1440,
+      "height": 3039
+    }
+  ],
+  "desktop/tools": {
+    "src": "/work/pdfnova/desktop/tools.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/tools": [
+    {
+      "src": "/work/pdfnova/full/tools.webp",
+      "width": 1440,
+      "height": 5300
+    }
+  ],
+  "desktop/workflows": {
+    "src": "/work/pdfnova/desktop/workflows.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "full/workflows": [
+    {
+      "src": "/work/pdfnova/full/workflows.webp",
+      "width": 1440,
+      "height": 3231
+    }
+  ],
+  "desktop/menu-tools": {
+    "src": "/work/pdfnova/desktop/menu-tools.webp",
+    "width": 1519,
+    "height": 691
+  },
+  "desktop/menu-solutions": {
+    "src": "/work/pdfnova/desktop/menu-solutions.webp",
+    "width": 1521,
+    "height": 688
+  }
+}

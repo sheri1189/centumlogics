@@ -1,0 +1,44 @@
+---
+client: "Internal R&D"
+category: "AI Automation"
+date: "2026-11"
+order: 2
+title: "Promise Tracker: AI That Remembers Every Commitment You Make by Email"
+industry: "Professional Services"
+services: ["ai-workflow-automation", "generative-ai-integration"]
+stack: ["n8n", "Gmail", "Google Gemini API", "Google Sheets", "JavaScript"]
+summary: "An AI workflow that reads the emails you send, finds the promises you make, and reminds you every morning what is due, so no client is ever left waiting."
+results: ["Finds commitments like 'I'll send the proposal by Friday' in sent emails", "Turns relative dates such as 'Friday' or 'next Monday' into exact deadlines", "Ignores its own system emails to avoid loops", "A daily digest groups promises into overdue, due today and next two days"]
+steps: [{"title": "Part A: capturing promises", "items": ["Gmail trigger watches the Sent folder every five minutes", "The email is cleaned and system emails are filtered out", "Google Gemini extracts the promises the sender made, with due dates", "The output is validated and saved to a Google Sheet"]}, {"title": "Part B: daily reminders", "items": ["Every morning the open promises are read", "They are grouped by how soon they are due", "A single digest email is sent"]}]
+resultsNote: "Results are from our internal testing."
+ctaTitle: "Want an automation like this?"
+ctaLabel: "Book a free consultation"
+visual:
+  - { icon: "send", label: "Sent email" }
+  - { icon: "bot", label: "AI reads" }
+  - { icon: "calendar", label: "Deadline" }
+  - { icon: "table", label: "Tracker" }
+  - { icon: "mail", label: "Daily digest" }
+---
+
+## The challenge
+
+Busy people make promises in emails every day: "I'll send it tomorrow", "I'll call you on Monday". Task apps only help if you write the task down yourself, and most of these promises are never written down anywhere. They get forgotten, and clients notice.
+
+## What we built
+
+### Part A: capturing promises
+
+A Gmail trigger watches the Sent folder every five minutes. Each email is cleaned of quoted replies, and system emails are filtered out.
+
+Google Gemini reads the email and extracts only the promises the sender made, with an exact due date calculated from the date the email was sent. Requests to other people and questions are ignored.
+
+The AI output is validated, and each promise is saved to a Google Sheet with the recipient, subject, deadline and a link back to the original email.
+
+### Part B: daily reminders
+
+Every morning the open promises are read from the sheet and grouped into overdue, due today, due in the next two days and no deadline. A single digest email is sent. Marking a promise as "done" in the sheet removes it from future digests.
+
+## Privacy note
+
+Emails are processed only for the account owner. For client deployments we use a paid AI API tier and get the client's consent first.
