@@ -1,0 +1,122 @@
+---
+title: "FixNest - Maintenance Requests App for Landlords and Property Managers"
+seoTitle: "FixNest: Property Maintenance App Case Study"
+seoDescription: "A mobile app where tenants report repairs in plain words, urgency is set automatically, the right technician gets the job and managers approve costs."
+client: "Our own product"
+category: "Software Development"
+subcategory: "Mobile App · SaaS · Property Management"
+industry: "Property Management"
+services: ["mobile-app-development", "saas-development", "custom-software-development", "ui-ux-and-graphic-design"]
+# TODO: confirm exact stack and launch status with Hasan.
+stack: ["React Native (Expo)", "TypeScript", "Expo Router", "Zustand", "Rule-based triage engine", "Approval limits", "Push notifications", "Next.js (marketing site)"]
+summary: "A mobile app for landlords and property managers: tenants report a repair in plain words, urgency is set automatically, the right technician gets the job and costs above your limit wait for approval."
+status: "In development. Store launch coming soon."
+featured: true
+date: "2026-12"
+order: 120
+phoneThumb: "/work/fixnest/dashboard.jpg"
+heroPhones:
+  - { src: "/work/fixnest/requests.webp", alt: "FixNest requests list with search, status filters and colour-coded urgency labels" }
+  - { src: "/work/fixnest/dashboard.webp", alt: "FixNest manager dashboard with unassigned requests, approvals waiting, 30-day spend and a Needs your attention list" }
+  - { src: "/work/fixnest/triage.webp", alt: "FixNest request detail with an emergency label, automatic triage reasons and a suggested technician" }
+pipelineTitle: "From a leaking ceiling to a closed job"
+pipeline:
+  - { title: "Tenant reports", text: "A message in plain words, a category if they want one, and photos from the camera or gallery." }
+  - { title: "Urgency is set", text: "Category and urgency are picked from the wording, with the reasons shown. Gas smell and flooding are always emergencies." }
+  - { title: "Technician assigned", text: "The best match is suggested by skill, rating, response speed and current workload." }
+  - { title: "Estimate and approval", text: "Estimates within the property limit go ahead. Anything above it waits for the manager." }
+  - { title: "Done and rated", text: "The tenant confirms, the work is rated and the whole timeline is kept." }
+appFeatures:
+  - title: "A dashboard that shows what needs you now"
+    screens: [{ src: "/work/fixnest/dashboard.webp", alt: "Manager dashboard with unassigned requests, requests needing approval, 30-day spend and a Needs your attention list" }]
+    points:
+      - "Open requests, emergencies, unassigned jobs and approvals waiting at a glance"
+      - "Spend over the last 30 days in one tile"
+      - "A Needs your attention list with urgency and response-time labels"
+      - "Tap any request to triage, assign or approve"
+  - title: "Every request, sorted by urgency"
+    screens: [{ src: "/work/fixnest/requests.webp", alt: "Requests list with search box, Open, Emergency, Unassigned, Done and All filters" }]
+    points:
+      - "Search by problem, unit or tenant name"
+      - "Filter by Open, Emergency, Unassigned, Done or All"
+      - "Colour-coded urgency stripe and a countdown to the response target"
+      - "Status badges: New, Accepted, In progress"
+  - title: "Triage with reasons you can read"
+    screens: [{ src: "/work/fixnest/triage.webp", alt: "Request detail with Emergency label, triage reasons, confidence bar, a safety notice and the tenant contact" }]
+    points:
+      - "Category and urgency chosen from the tenant's own words"
+      - "The reasons are shown, so a manager can trust or change them"
+      - "Emergencies show a reminder to call local emergency services first"
+      - "A suggested technician, ready to assign in one tap"
+  - title: "Reporting that tenants can actually use"
+    screens: [{ src: "/work/fixnest/report.webp", alt: "Report a problem screen with a message box, category chips, photo buttons and preferred visit time" }]
+    points:
+      - "Describe the problem like a text message"
+      - "Ten quick-report shortcuts: water leak, no power, AC, gas smell and more"
+      - "Add photos from the camera or gallery"
+      - "Pick the best time to visit"
+  - title: "Home for the tenant"
+    screens: [{ src: "/work/fixnest/tenant-home.webp", alt: "Tenant home with a Report a problem button, quick report shortcuts and requests in progress" }]
+    points:
+      - "One big Report a problem button"
+      - "Live status on every open request"
+      - "Message the team and confirm when it is fixed"
+      - "Tenants join with a code from their manager"
+  - title: "Jobs and earnings for technicians"
+    screens: [
+      { src: "/work/fixnest/vendor-jobs.webp", alt: "Technician jobs screen with active jobs, availability toggle and urgency labels" },
+      { src: "/work/fixnest/earnings.webp", alt: "Technician earnings with total billed, jobs done, rating, average response and a billed-per-week chart" }
+    ]
+    points:
+      - "Active jobs with address, problem, urgency and an availability switch"
+      - "Accept, send an estimate and mark the job done"
+      - "Total billed, jobs done, rating and average response time"
+      - "Billed and jobs per week charts"
+  - title: "Properties, vendors and analytics for managers"
+    screens: [
+      { src: "/work/fixnest/properties.webp", alt: "Properties list with units, open requests and total spend for each building" },
+      { src: "/work/fixnest/vendors.webp", alt: "Vendors list with rating, response time, jobs done and open jobs for each technician" },
+      { src: "/work/fixnest/analytics.webp", alt: "Analytics with open requests, emergencies, average resolution time, response SLA and requests per week" }
+    ]
+    points:
+      - "Units, open requests and total spend for every building"
+      - "A spending approval limit set per property"
+      - "Technician rating, response time and jobs done side by side"
+      - "Resolution time, response SLA and what breaks most"
+highlights:
+  - "Urgency set automatically, with reasons shown"
+  - "Approval limits keep small repairs moving and big ones under control"
+  - "One shared timeline for tenant, manager and technician"
+  - "Tenants and technicians join with an invite code"
+phoneGallery:
+  - { src: "/work/fixnest/dashboard.webp", alt: "Manager dashboard", caption: "Dashboard" }
+  - { src: "/work/fixnest/requests.webp", alt: "Requests list", caption: "Requests" }
+  - { src: "/work/fixnest/triage.webp", alt: "Request triage", caption: "Triage" }
+  - { src: "/work/fixnest/report.webp", alt: "Report a problem", caption: "Report" }
+  - { src: "/work/fixnest/tenant-home.webp", alt: "Tenant home", caption: "Tenant" }
+  - { src: "/work/fixnest/vendor-jobs.webp", alt: "Technician jobs", caption: "Jobs" }
+  - { src: "/work/fixnest/earnings.webp", alt: "Technician earnings", caption: "Earnings" }
+  - { src: "/work/fixnest/properties.webp", alt: "Properties", caption: "Properties" }
+  - { src: "/work/fixnest/vendors.webp", alt: "Vendors", caption: "Vendors" }
+  - { src: "/work/fixnest/analytics.webp", alt: "Analytics", caption: "Analytics" }
+ctaTitle: "Want an app like this for your operations?"
+ctaText: "Tell us which requests, approvals or job flows your team handles by chat and spreadsheet today and we will say how an app can take them over."
+ctaLabel: "Book a free call"
+---
+
+## The challenge
+
+Repair requests reach a landlord by text, phone call and email. Urgency is guessed, status gets lost and tenants keep asking for updates.
+
+Technicians quote over chat, so nobody can say what was approved or what a building really costs to maintain.
+
+## The solution
+
+FixNest puts every repair in one app. A tenant describes the problem in plain words, the urgency and category are set with the reasons shown, and the right technician is suggested.
+
+- **Urgency first:** four levels with a response target for each, and emergencies always at the top.
+- **Spending control:** set an approval limit per property. Estimates above it wait for the manager.
+- **One timeline:** created, triaged, assigned, accepted, done and rated, visible to everyone involved.
+- **Invite-only teams:** tenants and technicians join with a code from the manager.
+
+All screens shown use demo data.
