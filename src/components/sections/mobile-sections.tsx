@@ -35,11 +35,13 @@ export function MobileSections({ entry }: { entry: Entry }) {
             {entry.appFeatures.map((f, i) => (
               <Reveal key={f.title}>
                 <div className={`flex flex-col items-center gap-10 md:gap-16 ${i % 2 ? "md:flex-row-reverse" : "md:flex-row"}`}>
-                  <div className="flex justify-center gap-4">
-                    {f.screens.map((s, n) => (
-                      <PhoneMockup key={s.src} {...s} size={f.screens.length > 1 ? "sm" : "lg"} className={n ? "mt-10" : undefined} />
-                    ))}
-                  </div>
+                  {f.screens.length > 1 ? (
+                    <PhoneCluster screens={f.screens} />
+                  ) : (
+                    <div className="flex justify-center">
+                      <PhoneMockup {...f.screens[0]} size="lg" />
+                    </div>
+                  )}
                   <div className="flex-1">
                     <h3 className="text-2xl font-semibold md:text-3xl">{f.title}</h3>
                     <ul className="mt-5 space-y-3">
@@ -85,5 +87,34 @@ export function MobileSections({ entry }: { entry: Entry }) {
         </Section>
       )}
     </>
+  );
+}
+
+type Screen = { src: string; alt: string };
+
+/**
+ * Two or three phones overlapped like a product shot: the first screen sits in
+ * front in the middle, the others tilt out behind it. Scaled down on small screens.
+ */
+function PhoneCluster({ screens }: { screens: Screen[] }) {
+  const [main, ...rest] = screens;
+  const three = rest.length > 1;
+  return (
+    <div className="h-[360px] w-[380px] shrink-0 sm:h-[510px] sm:w-[560px]">
+      <div className="relative h-[510px] w-[560px] origin-top-left scale-[0.68] sm:scale-100">
+        {three ? (
+          <>
+            <PhoneMockup {...rest[0]} size="md" tilt={-7} className="absolute! left-0 top-14 z-10 w-44! opacity-95" />
+            <PhoneMockup {...rest[1]} size="md" tilt={7} className="absolute! right-0 top-14 z-10 w-44! opacity-95" />
+            <PhoneMockup {...main} size="md" className="absolute! left-1/2 top-0 z-20 -translate-x-1/2" />
+          </>
+        ) : (
+          <>
+            <PhoneMockup {...rest[0]} size="md" tilt={-6} className="absolute! left-2 top-16 z-10 w-48! opacity-95" />
+            <PhoneMockup {...main} size="md" tilt={4} className="absolute! right-4 top-0 z-20" />
+          </>
+        )}
+      </div>
+    </div>
   );
 }
