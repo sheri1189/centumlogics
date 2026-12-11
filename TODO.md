@@ -30,7 +30,7 @@
 - [ ] Check the preset answers of Centum AI (src/data/assistant.ts)
 
 ## Setup
-- [ ] Copy .env.example to .env.local and add Resend keys (forms show an error until then)
+- [ ] Copy .env.example to .env.local and fill the SMTP_* and CONTACT_* values (forms show an error until then). Local and VPS are set; Vercel still needs them if used.
 
 ## Not built yet
 - [ ] Centum AI with a real language model (today it is a guided assistant with preset answers; needs an AI API key)
