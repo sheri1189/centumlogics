@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import nodemailer from "nodemailer";
 import { Resend } from "resend";
 import { contactSchema, leadSchema, newsletterSchema, quoteSchema } from "./schemas";
 
@@ -26,8 +27,9 @@ async function send(subject: string, data: Record<string, unknown>, replyTo: str
   if (honeypot) return success; // bots get no hint
   if (await limited()) return { ok: false, message: "Too many attempts. Please try again in a few minutes." };
 
-  const { RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL } = process.env;
-  if (!RESEND_API_KEY || !CONTACT_TO_EMAIL || !CONTACT_FROM_EMAIL) {
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL } = process.env;
+  const smtp = Boolean(SMTP_HOST && SMTP_USER && SMTP_PASSWORD);
+  if (!CONTACT_TO_EMAIL || !CONTACT_FROM_EMAIL || (!smtp && !RESEND_API_KEY)) {
     console.error("Email is not configured. See .env.example.");
     return failure;
   }
@@ -36,8 +38,14 @@ async function send(subject: string, data: Record<string, unknown>, replyTo: str
     .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(", ") : v || "-"}`)
     .join("\n");
   try {
-    const { error } = await new Resend(RESEND_API_KEY).emails.send({ from: CONTACT_FROM_EMAIL, to: CONTACT_TO_EMAIL, replyTo, subject, text });
-    if (error) throw new Error(error.message);
+    if (smtp) {
+      const port = Number(SMTP_PORT) || 465;
+      const transport = nodemailer.createTransport({ host: SMTP_HOST, port, secure: port === 465, auth: { user: SMTP_USER, pass: SMTP_PASSWORD } });
+      await transport.sendMail({ from: CONTACT_FROM_EMAIL, to: CONTACT_TO_EMAIL, replyTo, subject, text });
+    } else {
+      const { error } = await new Resend(RESEND_API_KEY).emails.send({ from: CONTACT_FROM_EMAIL, to: CONTACT_TO_EMAIL, replyTo, subject, text });
+      if (error) throw new Error(error.message);
+    }
     return success;
   } catch (e) {
     console.error("Email send failed", e);
