@@ -1,0 +1,136 @@
+---
+title: "Clinmora: Clinic Management Software for Small Practices"
+seoTitle: "Clinmora: Clinic Management Software Case Study"
+seoDescription: "Clinic software for small medical, dental and physio practices: online booking, patient portal, lab, pharmacy stock and billing in one system."
+client: "Our own product"
+category: "Software Development"
+subcategory: "Web App · Healthcare · Clinic Management"
+industry: "Healthcare"
+industrySlug: "healthcare"
+services: ["custom-software-development", "saas-development", "web-development", "ui-ux-and-graphic-design"]
+stack: ["Laravel (PHP)", "React", "Rust PDF service", "Role-based access", "Audit log", "SMTP email", "WhatsApp Business API (optional)"]
+summary: "Clinic software for small medical, dental and physiotherapy practices. Patients book online, and the same record follows them through the queue, consultation, lab, pharmacy and billing."
+status: "Live demo with sample data."
+featured: true
+date: "2026-12"
+order: 150
+imageSet: "clinmora"
+liveUrl: "https://clinmora.reshortai.com"
+liveName: "Clinmora"
+liveButton: "Visit live site"
+ogImage: "/work/clinmora/og.png"
+laptopThumb: "/work/clinmora/desktop/landing-hero.webp"
+showcaseHero: { laptop: "desktop/landing-hero", laptopAlt: "Clinmora home page with the headline Bookings, patients and billing, one system, and a card showing a sample patient's visit from booking to paid invoice" }
+role: "Product design, UX/UI, backend and admin application, patient booking page and portal, PDF service, landing page."
+resultsTitle: "What it is built to deliver"
+results:
+  - "Fewer phone calls for bookings"
+  - "One patient record from booking to bill"
+  - "Follow-ups and unpaid balances that are not forgotten"
+  - "Access limited to each person's role"
+resultsNote: "These are design goals for the product, not measured results."
+pipelineTitle: "How a visit moves through Clinmora"
+pipeline:
+  - { title: "Book", text: "Online through the clinic's booking link, by phone or as a walk-in." }
+  - { title: "Queue", text: "The patient gets a token number and waits in a live queue." }
+  - { title: "Consult and prescribe", text: "The doctor records the visit and picks medicines from the clinic's own list." }
+  - { title: "Lab and pharmacy", text: "Test results are entered and medicines are given from stock, first expiry first." }
+  - { title: "Bill and follow up", text: "The patient pays in full or in part, and a task reminds staff of any follow-up." }
+featuresTitle: "What the system does"
+features:
+  - { title: "Online booking", text: "Patients see each doctor's working hours and book a time that is still free. A booked time cannot be taken by someone else, and the patient gets a token number." }
+  - { title: "Patient portal", text: "Each patient gets a private link to see appointments, prescriptions, invoice balances and lab reports. No app and no password. A patient can ask to cancel or move a visit, and staff approve it." }
+  - { title: "Queue, records and consultations", text: "Reception manages tokens while doctors see history, allergies, findings and past prescriptions on one patient record. A consultation can be saved as a draft and finished later." }
+  - { title: "Laboratory", text: "A test list with prices, sample types and reference ranges. Results outside the range are marked HIGH or LOW, and reports can be printed, emailed or opened in the patient portal." }
+  - { title: "Pharmacy with first-expiry-first stock", text: "Stock is tracked by batch and expiry date. The batch that expires first is used first, partial dispensing is supported and low-stock and expiring lists show what needs attention." }
+  - { title: "Billing and part-payments", text: "An invoice is built from the consultation, dispensed medicines and lab charges, with discount and tax. Part-payments leave a clear balance, and invoices and receipts are available as print views and PDFs." }
+  - { title: "Agent Center", text: "Nine checks create tasks for no-shows, follow-ups, waitlist offers, unpaid balances, stock levels and abnormal lab results, each with a draft message. Staff read it and press send." }
+  - { title: "Reports and audit log", text: "Revenue, appointment and stock reports for today, this week, this month or a date range, with CSV export. An audit log shows who changed what and when." }
+trustTitle: "Built to be safe"
+trust:
+  - { title: "Access is checked on the server", text: "Admin, Doctor, Receptionist, Pharmacist and Laboratory accounts can only open the screens their role allows. Hiding a menu item is not the only protection." }
+  - { title: "An audit trail", text: "Important changes to patients, consultations, dispensing, invoices, payments, stock, staff and settings are recorded with who made them and when." }
+  - { title: "Private portal links", text: "Each patient has their own link. It expires, and staff can cancel it and issue a new one." }
+  - { title: "Staff send every message", text: "Clinmora drafts WhatsApp and email wording, but by default nothing goes out on its own. Automatic WhatsApp needs the clinic's own official Business API." }
+  - { title: "No public staff sign-up", text: "The admin creates each account, and a deactivated account can no longer sign in." }
+  - { title: "Branches, currency and timezone", text: "Each branch has its own queue and stock. Currency, timezone and date format are settings the admin can change." }
+showcase:
+  - eyebrow: "For patients"
+    title: "Book online, then follow the visit"
+    text: "A patient picks a branch, doctor and free time on the clinic's booking page. They get a token number and a private link to their portal."
+    layout: "row"
+    items:
+      - { type: "laptop", image: "desktop/online-booking", alt: "Online booking page with branch, service and doctor choices, a date picker and a form for the patient's details", caption: "The clinic's online booking page" }
+      - { type: "laptop", image: "desktop/appointment-booked", alt: "Appointment booked confirmation showing the doctor, service, branch, date and a token number, with a button to open the patient portal", caption: "Confirmation with a token number" }
+  - eyebrow: "Patient portal"
+    title: "One private link, no app and no password"
+    text: "Patients see their appointments, prescriptions, lab reports and invoices, and can ask to cancel or move a visit. The clinic confirms before anything changes."
+    layout: "row"
+    items:
+      - { type: "laptop", image: "desktop/patient-portal", alt: "Patient portal with my appointments, prescriptions, lab reports and invoices", caption: "The patient portal" }
+      - { type: "laptop", image: "desktop/portal-request", alt: "Patient portal with a request form to cancel or reschedule an appointment, with a note for the clinic", caption: "A cancel or reschedule request" }
+  - eyebrow: "For the clinic"
+    title: "Check the day at a glance"
+    text: "Reception and doctors see who is booked, who is waiting and what has been collected. Each role sees only the parts that belong to their job."
+    layout: "row"
+    items:
+      - { type: "laptop", image: "desktop/dashboard-queue", alt: "Dashboard and queue with appointments, waiting count, amount collected and a live token queue", caption: "Dashboard and live queue (sample data)" }
+  - eyebrow: "Everyday problems"
+    title: "What it replaces"
+    text: "Phone calls, paper registers and memory work until the clinic gets busy. This is how Clinmora deals with the usual problems."
+    layout: "row"
+    items:
+      - { type: "laptop", image: "desktop/problems-solved", alt: "A comparison of six clinic problems without a system and how Clinmora handles each one", caption: "Problems small clinics describe, and the answer to each" }
+  - eyebrow: "Modules"
+    title: "Booking, clinical work, lab, pharmacy and billing"
+    layout: "row"
+    items:
+      - { type: "laptop", image: "desktop/main-features", alt: "Eight feature cards: online booking, patient portal, Agent Center, queue and consultations, laboratory, pharmacy, billing and reports", caption: "The eight main modules" }
+  - eyebrow: "Staff roles"
+    title: "Each person sees their own work"
+    layout: "row"
+    items:
+      - { type: "laptop", image: "desktop/staff-roles", alt: "Five staff roles: Admin, Doctor, Receptionist, Laboratory and Pharmacist, each with the tasks they can do", caption: "Admin, doctor, receptionist, laboratory and pharmacist" }
+  - eyebrow: "Everything included"
+    title: "No locked modules"
+    layout: "row"
+    items:
+      - { type: "laptop", image: "desktop/full-feature-list", alt: "Full feature list grouped into front desk, patients and clinical, and pharmacy", caption: "What the admin panel can do today" }
+architecture:
+  flow: ["Booking page", "Queue and token", "Consultation and prescription", "Lab and pharmacy", "Invoice and follow-up task"]
+  parts:
+    - { title: "One patient record", text: "Booking, visits, allergies, prescriptions, lab reports and invoices all attach to the same record, so nobody retypes details." }
+    - { title: "Role-based access", text: "Five roles with their own screens, checked on the server, plus an audit log of important changes." }
+    - { title: "Agent Center", text: "Checks that turn missed visits, overdue follow-ups, unpaid balances, low stock and abnormal results into tasks with draft messages." }
+    - { title: "PDF service", text: "A separate Rust service produces prescription, invoice and receipt PDFs. It is optional, and print views work without it." }
+highlights:
+  - "One system for reception, doctor, lab, pharmacy and billing"
+  - "Stock used first-expiry-first"
+  - "Nothing sent to a patient without staff checking it"
+  - "A full audit trail"
+ctaTitle: "Want software built around how your clinic works?"
+ctaText: "We design and build custom healthcare and business software. Tell us what your team does by hand today."
+ctaLabel: "Book a free call"
+---
+
+## The challenge
+
+Small clinics often run on phone calls, paper registers and memory. Bookings come by phone, patient details sit in several places, medicines expire before anyone notices and nobody is sure who still owes money.
+
+The clinic needs one place for reception, the doctor, the lab, the pharmacy and billing, but it cannot afford a heavy hospital system.
+
+## What we built
+
+Clinmora is clinic software for small medical, dental and physiotherapy practices. A patient books a free slot online and gets a token number. The doctor writes the consultation and prescription, and the lab, pharmacy and billing use the same patient record.
+
+Follow-up messages are drafted for staff to check before sending. Each role sees only its own screens, and important changes are written to an audit log.
+
+## How it is built
+
+The application is built with Laravel (PHP) and a React interface, with a separate Rust service that creates the prescription, invoice and receipt PDFs. Email uses the clinic's own SMTP settings, and WhatsApp messages go out automatically only when the clinic connects the official WhatsApp Business API. Otherwise staff use prepared WhatsApp links and print views.
+
+## What this shows
+
+Software for a clinic is mostly about trust: the right person sees the right data, nothing is sent by surprise and every change can be traced. Clinmora is an example of how we turn a messy daily process into a single, calm system for a team.
+
+*The live demo uses a fictional clinic and made-up patient data. Nothing on this page is a customer result.*

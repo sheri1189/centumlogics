@@ -3,6 +3,7 @@ import { DeviceShowcase, type Shot } from "@/components/mockups/DeviceShowcase";
 import { LaptopFrame } from "@/components/mockups/LaptopFrame";
 import { Lightbox, type Picture } from "@/components/mockups/Lightbox";
 import { PhoneFrame } from "@/components/mockups/PhoneFrame";
+import clinmoraDesktop from "@/data/clinmora-desktop.json";
 import pdfnovaDesktop from "@/data/pdfnova-desktop.json";
 import pdfnovaMobile from "@/data/pdfnova-mobile.json";
 import prebuiltDesktop from "@/data/prebuilt-desktop.json";
@@ -19,6 +20,7 @@ const sets: Record<string, Images> = {
   pdfnova: { ...pdfnovaDesktop, ...pdfnovaMobile } as unknown as Images,
   prebuilt: { ...prebuiltDesktop, ...prebuiltMobile } as unknown as Images,
   rag: { ...ragDesktop, ...ragMobile } as unknown as Images,
+  clinmora: clinmoraDesktop as unknown as Images,
 };
 const imagesOf = (entry: Entry) => sets[entry.imageSet ?? "pdfnova"] ?? {};
 
@@ -33,13 +35,13 @@ function shot(images: Images, key: string, alt: string, exactRatio?: boolean): S
 }
 
 /** Image sets whose laptop screens follow the picture's own shape. */
-const exactRatio = (entry: Entry) => entry.imageSet === "rag";
+const exactRatio = (entry: Entry) => entry.imageSet === "rag" || entry.imageSet === "clinmora";
 
 export function ShowcaseHero({ entry }: { entry: Entry }) {
   if (!entry.showcaseHero) return null;
   const images = imagesOf(entry);
   const laptop = shot(images, entry.showcaseHero.laptop, entry.showcaseHero.laptopAlt, exactRatio(entry));
-  const phone = shot(images, entry.showcaseHero.phone, entry.showcaseHero.phoneAlt);
+  const phone = entry.showcaseHero.phone ? shot(images, entry.showcaseHero.phone, entry.showcaseHero.phoneAlt ?? "") : null;
   return laptop ? <DeviceShowcase laptop={{ ...laptop, crisp: false }} phones={phone ? [phone] : []} priority /> : null;
 }
 

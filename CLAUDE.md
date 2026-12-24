@@ -137,3 +137,7 @@ Template page: `src/content/work/cod-store-autopilot.mdx`. Follow it for every n
 ### Hard-coded text to watch
 - Roadmap heading is "What's next: the full COD Store Autopilot": make it configurable before another page uses `roadmap`.
 - `Stages` prints "days overdue" and the heading "Three stages, one tone at a time": invoice-specific.
+
+## Clinmora (clinic management software)
+`src/content/work/clinmora-clinic-management-software.mdx`, `imageSet: "clinmora"`, live demo https://clinmora.reshortai.com. Built with Laravel (PHP), React and a Rust PDF service, and the page says so (same exception as PrebuiltProfit). Images: `node scripts/prepare-clinmora-images.mjs` (from `private-screenshots/clinmora`; the login capture is never processed, it shows an email address and an error). Laptop screens use the image's own ratio. Demo data only: fictional clinic and sample patients. No customer counts or measured results. Do not call the Agent Center AI until confirmed.
+

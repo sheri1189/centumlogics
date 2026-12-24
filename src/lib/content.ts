@@ -41,7 +41,7 @@ export type Entry = {
   featuresTitle?: string;
   trustTitle?: string;
   pipelineTitle?: string;
-  showcaseHero?: { laptop: string; laptopAlt: string; phone: string; phoneAlt: string };
+  showcaseHero?: { laptop: string; laptopAlt: string; phone?: string; phoneAlt?: string };
   showcase?: { eyebrow: string; title: string; text?: string; layout: "row" | "grid"; items: { type: "laptop" | "phone" | "menu"; image: string; alt: string; caption: string }[] }[];
   architecture?: { flow: string[]; parts: { title: string; text: string }[] };
   // Mobile app case studies

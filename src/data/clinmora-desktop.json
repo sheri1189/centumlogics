@@ -1,0 +1,52 @@
+{
+  "desktop/online-booking": {
+    "src": "/work/clinmora/desktop/online-booking.webp",
+    "width": 1600,
+    "height": 1018
+  },
+  "desktop/appointment-booked": {
+    "src": "/work/clinmora/desktop/appointment-booked.webp",
+    "width": 1600,
+    "height": 939
+  },
+  "desktop/patient-portal": {
+    "src": "/work/clinmora/desktop/patient-portal.webp",
+    "width": 1600,
+    "height": 782
+  },
+  "desktop/portal-request": {
+    "src": "/work/clinmora/desktop/portal-request.webp",
+    "width": 1600,
+    "height": 1061
+  },
+  "desktop/landing-hero": {
+    "src": "/work/clinmora/desktop/landing-hero.webp",
+    "width": 1600,
+    "height": 842
+  },
+  "desktop/dashboard-queue": {
+    "src": "/work/clinmora/desktop/dashboard-queue.webp",
+    "width": 1600,
+    "height": 583
+  },
+  "desktop/problems-solved": {
+    "src": "/work/clinmora/desktop/problems-solved.webp",
+    "width": 1600,
+    "height": 708
+  },
+  "desktop/main-features": {
+    "src": "/work/clinmora/desktop/main-features.webp",
+    "width": 1600,
+    "height": 833
+  },
+  "desktop/staff-roles": {
+    "src": "/work/clinmora/desktop/staff-roles.webp",
+    "width": 1600,
+    "height": 567
+  },
+  "desktop/full-feature-list": {
+    "src": "/work/clinmora/desktop/full-feature-list.webp",
+    "width": 1600,
+    "height": 825
+  }
+}
